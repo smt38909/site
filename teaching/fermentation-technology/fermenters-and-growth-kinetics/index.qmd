@@ -1,0 +1,77 @@
+---
+# Tool landing page: Fermenters and Growth Kinetics.  Created 11 Dec 2026 from
+# the Transcription in Prokaryotes landing page (option A: landing page here,
+# tool full screen in tutor.html beside this file).
+#
+# tutor.html is the interactive tutor as built in Claude (artifact
+# "Fermentation Technology — Interactive Tutor", version 1796989834-1d56),
+# with its HTML comments removed (site rule 13) and the 3 site additions:
+# a slim dark "back to the site" bar at the top of <body>, the site favicon,
+# and a robots noindex tag so search results land visitors here first. To
+# update the tutor, replace tutor.html with the new export, re-add those three
+# things and remove any HTML comments.
+#
+# The chapter links use the tutor's own #ids (process, design, culturing, ssf,
+# ssfr, batch, kinetics, continuous, cases, final). If the tutor ever renames a
+# chapter id, update the links below.
+#
+# The feedback link goes to the Google Form that the tutor also links to.
+# Whoever owns that form receives the answers.
+pagetitle: "Fermenters and Growth Kinetics — interactive tutor by Dr. Richa Singh"
+title-prefix: ""
+title: "Fermenters and Growth Kinetics"
+description: "A free interactive self-study tutor on fermentation technology: fermenter design, submerged, surface and solid-state fermentation, batch growth, Monod kinetics, fed-batch and continuous culture, with simulators, worked problems and two industrial case studies."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://drrichasingh.in/teaching/fermentation-technology/fermenters-and-growth-kinetics/">
+      <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var t = document.querySelector('.navbar a.nav-link[href$="teaching.html"]');
+        if (t) { t.classList.add("active"); t.setAttribute("aria-current", "page"); }
+      });
+      </script>
+---
+
+```{=html}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../teaching.html">Teaching</a> &rsaquo; <a href="../">Fermentation Technology</a> &rsaquo; Fermenters and Growth Kinetics</nav>
+<p class="kicker">Interactive self-study tool</p>
+<h1 class="page-h1">Fermenters and Growth Kinetics</h1>
+<p class="tool-lead">Learn how fermenters are built and run, then how microbes grow in them, from the batch growth curve and the Monod equation to the chemostat. Simple simulators, worked problems, a checkpoint at the end of every chapter and two industrial case studies.</p>
+
+<div class="start-row">
+  <a class="start-btn" href="tutor.html">Start the tutor &rarr;</a>
+  <p class="start-note">Opens full-screen. Your progress is saved in this browser, on this device. Nothing to install, no sign-in.</p>
+</div>
+```
+
+## What's inside
+
+```{=html}
+<div class="chapter-grid">
+  <a class="chapter-card" href="tutor.html#process"><span class="ch-num">1</span><span class="ch-text"><span class="ch-title">Fermenters and the fermentation process</span><span class="ch-does">Step through the process; sort products by type of fermentation.</span></span></a>
+  <a class="chapter-card" href="tutor.html#design"><span class="ch-num">2</span><span class="ch-text"><span class="ch-title">Fermenter design and agitation</span><span class="ch-does">Explore a stirred tank and an airlift fermenter part by part.</span></span></a>
+  <a class="chapter-card" href="tutor.html#culturing"><span class="ch-num">3</span><span class="ch-text"><span class="ch-title">Submerged, surface and solid-state</span><span class="ch-does">Compare the three techniques; classify SSF substrates.</span></span></a>
+  <a class="chapter-card" href="tutor.html#ssf"><span class="ch-num">4</span><span class="ch-text"><span class="ch-title">Factors affecting SSF</span><span class="ch-does">See how water activity and particle size decide what grows.</span></span></a>
+  <a class="chapter-card" href="tutor.html#ssfr"><span class="ch-num">5</span><span class="ch-text"><span class="ch-title">SSF bioreactors</span><span class="ch-does">Place each bioreactor in one of the four groups.</span></span></a>
+  <a class="chapter-card" href="tutor.html#batch"><span class="ch-num">6</span><span class="ch-text"><span class="ch-title">Batch growth</span><span class="ch-does">Run a batch simulator; practise generation-time problems.</span></span></a>
+  <a class="chapter-card" href="tutor.html#kinetics"><span class="ch-num">7</span><span class="ch-text"><span class="ch-title">Monod, yield and products</span><span class="ch-does">Explore the Monod curve; solve the batch problem.</span></span></a>
+  <a class="chapter-card" href="tutor.html#continuous"><span class="ch-num">8</span><span class="ch-text"><span class="ch-title">Fed-batch and continuous</span><span class="ch-does">Run a chemostat to washout; solve the chemostat problem.</span></span></a>
+  <a class="chapter-card" href="tutor.html#cases"><span class="ch-num">9</span><span class="ch-text"><span class="ch-title">Case studies: penicillin and Pruteen</span><span class="ch-does">Plan a penicillin feed; run the numbers on a real SCP plant.</span></span></a>
+  <a class="chapter-card" href="tutor.html#final"><span class="ch-num">&check;</span><span class="ch-text"><span class="ch-title">Final assessment</span><span class="ch-does">23 mixed questions covering every chapter.</span></span></a>
+</div>
+```
+
+## How to use it
+
+- Go in order the first time: each chapter builds on the one before.
+- Answer the checkpoint at the end of each chapter before moving on.
+- Keep **Equations &amp; numbers** open as a quick revision sheet before exams.
+- Teachers are welcome to use it in class or set chapters as homework.
+
+```{=html}
+<div class="credit-box">
+  <p><strong>Developed by Dr. Richa Singh</strong>, Department of Biotechnology, SIESASCS, Mumbai. Free for any student or teacher to use.</p>
+  <p class="credit-cite">Suggested citation: Singh, R. (2026). <em>Fermenters and Growth Kinetics: an interactive self-study tool</em>. https://drrichasingh.in/teaching/fermentation-technology/fermenters-and-growth-kinetics/</p>
+  <p><a href="https://forms.gle/EgHQEax5E97hxmTH9" target="_blank" rel="noopener">Send feedback</a> &middot; <a href="../">&larr; Back to Fermentation Technology</a></p>
+</div>
+```

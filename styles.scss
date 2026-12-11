@@ -778,6 +778,10 @@ a:focus-visible, .nav-link:focus-visible {
     font-size: 0.88rem;
   }
   .pub-links a { margin-bottom: 0.4rem; }
+  // 11 Dec 2026: a long DOI in a 44px button could not wrap and pushed the
+  // Research page about 8px wider than a 360px phone, so the whole page
+  // scrolled sideways. Let the button shrink to the column and break the URL.
+  .pub-links a { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
   .linkrow { gap: 0.5rem; }
   .linkrow p { gap: 0.5rem; }
 
@@ -1003,7 +1007,9 @@ h1.page-h1 {
 
 .chapter-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  // min() keeps the card from forcing a 300px track on a 320px phone, which
+  // made the whole page scroll sideways (found 11 Dec 2026 in a 320px test).
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 12px;
 }
 .chapter-card {

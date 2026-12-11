@@ -1,0 +1,36 @@
+---
+# Subject folder: Fermentation Technology.  Created 11 Dec 2026, copied from
+# teaching/biostatistics/index.qmd (see teaching.qmd for the folder
+# structure). One .tool-row per tool; add new tools at the bottom.
+pagetitle: "Fermentation Technology — interactive tools by Dr. Richa Singh"
+title-prefix: ""
+title: "Fermentation Technology"
+description: "Interactive self-study tools for fermentation technology by Dr. Richa Singh: fermenters, solid-state fermentation, growth kinetics, continuous culture and industrial case studies."
+include-in-header:
+  - text: |
+      <link rel="canonical" href="https://drrichasingh.in/teaching/fermentation-technology/">
+      <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var t = document.querySelector('.navbar a.nav-link[href$="teaching.html"]');
+        if (t) { t.classList.add("active"); t.setAttribute("aria-current", "page"); }
+      });
+      </script>
+---
+
+```{=html}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../teaching.html">Teaching</a> &rsaquo; Fermentation Technology</nav>
+<p class="kicker">Interactive tools</p>
+<h1 class="page-h1">Fermentation Technology</h1>
+
+<div class="tool-list">
+  <a class="tool-row" href="fermenters-and-growth-kinetics/">
+    <span class="tool-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"></path><path d="M7.5 15h9"></path></svg></span>
+    <span class="tool-text">
+      <span class="tool-name">Fermenters and Growth Kinetics</span>
+    </span>
+    <span class="tool-open">Open &rarr;</span>
+  </a>
+</div>
+
+<p class="back-link"><a href="../../teaching.html">&larr; Back to Teaching</a></p>
+```
