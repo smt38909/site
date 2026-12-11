@@ -21,6 +21,13 @@
     "text": "How to use it\n\nGo in order the first time: each chapter builds on the one before.\nAnswer the checkpoint at the end of each chapter before moving on.\nKeep Numbers to remember open as a quick revision sheet before exams.\nTeachers are welcome to use it in class or set chapters as homework.\n\n\n  Developed by Dr. Richa Singh, SIES College. Free for any student or teacher to use.\n  Suggested citation: Singh, R. (2026). Transcription in Prokaryotes: an interactive self-study tool. https://drrichasingh.in/teaching/molecular-biology/prokaryotic-transcription/\n  Send feedback · ← Back to Molecular Biology"
   },
   {
+    "objectID": "teaching/fermentation-technology/index.html",
+    "href": "teaching/fermentation-technology/index.html",
+    "title": "Fermentation Technology",
+    "section": "",
+    "text": "Teaching › Fermentation Technology\nInteractive tools\nFermentation Technology\n\n\n  \n    \n    \n      Fermenters and Growth Kinetics\n    \n    Open →\n  \n\n\n← Back to Teaching"
+  },
+  {
     "objectID": "teaching/biostatistics/significance-error-power-of-test/index.html",
     "href": "teaching/biostatistics/significance-error-power-of-test/index.html",
     "title": "Level of Significance (α), Error and Power of Test",
@@ -354,7 +361,7 @@
     "href": "teaching.html#interactive-tools",
     "title": "Teaching",
     "section": "Interactive tools",
-    "text": "Interactive tools\nSelf-study tools that run in the browser, grouped by subject. Nothing to install.\n\n  \n    \n    Molecular Biology\n    Transcription in Prokaryotes\n    1 tool →\n  \n  \n    \n    Biostatistics\n    Level of Significance (α), Error and Power of Test · Confidence Level Explorer\n    2 tools →"
+    "text": "Interactive tools\nSelf-study tools that run in the browser, grouped by subject. Nothing to install.\n\n  \n    \n    Molecular Biology\n    Transcription in Prokaryotes\n    1 tool →\n  \n  \n    \n    Biostatistics\n    Level of Significance (α), Error and Power of Test · Confidence Level Explorer\n    2 tools →\n  \n  \n    \n    Fermentation Technology\n    Fermenters and Growth Kinetics\n    1 tool →"
   },
   {
     "objectID": "teaching/biostatistics/index.html",
@@ -362,6 +369,27 @@
     "title": "Biostatistics",
     "section": "",
     "text": "Teaching › Biostatistics\nInteractive tools\nBiostatistics\n\n\n  \n    \n    \n      Level of Significance (α), Error and Power of Test\n    \n    Open →\n  \n  \n    \n    \n      Confidence Level Explorer\n    \n    Open →\n  \n\n\n← Back to Teaching"
+  },
+  {
+    "objectID": "teaching/fermentation-technology/fermenters-and-growth-kinetics/index.html",
+    "href": "teaching/fermentation-technology/fermenters-and-growth-kinetics/index.html",
+    "title": "Fermenters and Growth Kinetics",
+    "section": "",
+    "text": "Teaching › Fermentation Technology › Fermenters and Growth Kinetics\nInteractive self-study tool\nLearn how fermenters are built and run, then how microbes grow in them, from the batch growth curve and the Monod equation to the chemostat. Simple simulators, worked problems, a checkpoint at the end of every chapter and two industrial case studies."
+  },
+  {
+    "objectID": "teaching/fermentation-technology/fermenters-and-growth-kinetics/index.html#whats-inside",
+    "href": "teaching/fermentation-technology/fermenters-and-growth-kinetics/index.html#whats-inside",
+    "title": "Fermenters and Growth Kinetics",
+    "section": "What’s inside",
+    "text": "What’s inside\n\n  1Fermenters and the fermentation processStep through the process; sort products by type of fermentation.\n  2Fermenter design and agitationExplore a stirred tank and an airlift fermenter part by part.\n  3Submerged, surface and solid-stateCompare the three techniques; classify SSF substrates.\n  4Factors affecting SSFSee how water activity and particle size decide what grows.\n  5SSF bioreactorsPlace each bioreactor in one of the four groups.\n  6Batch growthRun a batch simulator; practise generation-time problems.\n  7Monod, yield and productsExplore the Monod curve; solve the batch problem.\n  8Fed-batch and continuousRun a chemostat to washout; solve the chemostat problem.\n  9Case studies: penicillin and PruteenPlan a penicillin feed; run the numbers on a real SCP plant.\n  ✓Final assessment23 mixed questions covering every chapter."
+  },
+  {
+    "objectID": "teaching/fermentation-technology/fermenters-and-growth-kinetics/index.html#how-to-use-it",
+    "href": "teaching/fermentation-technology/fermenters-and-growth-kinetics/index.html#how-to-use-it",
+    "title": "Fermenters and Growth Kinetics",
+    "section": "How to use it",
+    "text": "How to use it\n\nGo in order the first time: each chapter builds on the one before.\nAnswer the checkpoint at the end of each chapter before moving on.\nKeep Equations & numbers open as a quick revision sheet before exams.\nTeachers are welcome to use it in class or set chapters as homework.\n\n\n  Developed by Dr. Richa Singh, Department of Biotechnology, SIESASCS, Mumbai. Free for any student or teacher to use.\n  Suggested citation: Singh, R. (2026). Fermenters and Growth Kinetics: an interactive self-study tool. https://drrichasingh.in/teaching/fermentation-technology/fermenters-and-growth-kinetics/\n  Send feedback · ← Back to Fermentation Technology"
   },
   {
     "objectID": "teaching/molecular-biology/index.html",

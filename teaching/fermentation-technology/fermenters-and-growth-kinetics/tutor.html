@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Interactive self-study tutor on fermentation technology: fermenters, solid-state fermentation, growth kinetics and continuous culture, by Dr. Richa Singh.">
+<link rel="icon" type="image/png" href="/images/rs-icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/rs-icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermentation Technology — Interactive Tutor</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d2330; --muted:#5b6475; --line:#e3e1da;
+  --accent:#17795a; --accent-soft:#e3f3ec;
+  --bio:#1d9a5b; --sub:#d07a00; --pro:#4a55c9; --acc:#c9346b;
+  --ok:#157a3c; --ok-soft:#e4f4ea; --bad:#b3261e; --bad-soft:#fbe9e7; --warn:#a15c00; --warn-soft:#fff3dc;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0}
+.brand b{font-size:17px}
+.brand span{font-size:12.5px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.prog .bar{width:140px;height:8px;background:#ecebe6;border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+#menuBtn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:7px 14px;font-size:14.5px;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 58px)}
+nav#side{border-right:1px solid var(--line);background:#fbfaf7;padding:16px 10px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+nav#side h4{margin:4px 10px 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.navitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;color:var(--ink);font-size:14.5px}
+.navitem:hover{background:#efede6}
+.navitem.active{background:var(--accent-soft);color:var(--accent);font-weight:650}
+.navitem .num{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e9e7e0;font-size:12.5px;font-weight:700;color:#444}
+.navitem.done .num{background:var(--ok);color:#fff}
+.navgroup{margin:14px 10px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8f99}
+.sidenote{margin:18px 10px 0;font-size:12.5px;color:var(--muted)}
+main{min-width:0;padding:26px clamp(14px,3vw,44px) 80px;max-width:1080px;width:100%}
+section.chap h2{font-size:clamp(24px,3vw,31px);margin:0 0 4px;letter-spacing:-.01em}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--muted);margin:6px 0 18px;font-size:16.5px}
+.goals{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin-bottom:18px}
+.goals b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.goals ul{margin:6px 0 0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:16px 0}
+.card h3{margin:0 0 6px;font-size:19px}
+.card .sub{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+details.notes{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;padding:0 20px}
+details.notes summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;list-style:none}
+details.notes summary::before{content:"▸ ";color:var(--accent)}
+details.notes[open] summary::before{content:"▾ "}
+details.notes .body{padding-bottom:14px}
+details.notes ul{padding-left:20px;margin:6px 0}
+details.notes li{margin:4px 0}
+.module{border-left:5px solid var(--accent)}
+.module h3::before{content:"⚙ ";color:var(--accent)}
+.practice{border-left:5px solid var(--sub)}
+.practice h3::before{content:"✍ ";color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:#f0efe9;border:1px solid var(--line)}
+.chip.ok{background:var(--ok-soft);border-color:#bfe3cb;color:var(--ok)}
+.chip.bad{background:var(--bad-soft);border-color:#f2c4bf;color:var(--bad)}
+.info{background:#f9f8f4;border:1px dashed #d8d5cc;border-radius:12px;padding:12px 14px;margin-top:10px;min-height:52px;font-size:15px}
+.info b.t{display:block;margin-bottom:2px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.svgwrap{background:#fcfcfa;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.clickable{cursor:pointer}
+.clickable:hover{filter:brightness(1.1)}
+.hl{animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:1}to{opacity:.35}}
+table.cmp{border-collapse:collapse;width:100%;font-size:14.5px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:#f3f2ec}
+select{padding:8px;border-radius:9px;border:1px solid #cfcbc0;background:#fff;max-width:100%;min-height:40px}
+input[type=text],input[type=number]{padding:7px 9px;border-radius:9px;border:1px solid #cfcbc0}
+input[type=range]{accent-color:var(--accent);height:34px;width:100%}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);vertical-align:-3px}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--ok-soft);color:#0f5129;border:1px solid #bfe3cb}
+.fb.bad{background:var(--bad-soft);color:#7a1b14;border:1px solid #f2c4bf}
+.fb.neutral{background:var(--warn-soft);color:#6b3e00;border:1px solid #f0d9a8}
+.eq{font-family:Cambria,"Times New Roman",serif;font-size:19px;background:#f7f6f1;border:1px solid var(--line);border-radius:10px;padding:8px 14px;display:inline-block;margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow .step{flex:1 1 130px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:650;font-size:14.5px;cursor:pointer;position:relative}
+.flow .step small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.flow .step.on{border-color:var(--accent);background:var(--accent-soft)}
+.flow .arr{align-self:center;color:var(--muted);font-weight:700}
+.sorter{display:grid;grid-template-columns:1fr;gap:10px}
+.sortcard{font-size:20px;font-weight:700;text-align:center;padding:16px;border-radius:12px;background:#fbfaf6;border:1px solid var(--line)}
+.opts4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.slgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.sl{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sl label{display:block;font-size:14px;font-weight:650;color:var(--muted)}
+.sl label b{color:var(--ink);float:right}
+.sl input{width:100%}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.ro{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.ro span{display:block;font-size:12.5px;color:var(--muted)}
+.ro b{font-size:18px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin:6px 0}
+.legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.meter{height:18px;background:#ecebe6;border-radius:99px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s, background .3s}
+.grid2x2{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch}
+.grid2x2 .ax{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}
+.gcell{border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;cursor:pointer;text-align:center}
+.gcell.on{border-color:var(--accent);background:var(--accent-soft)}
+.gcell b{display:block}
+.gcell small{color:var(--muted)}
+.prob{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.prob .given{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.part{border-top:1px solid var(--line);padding:10px 0}
+.part:first-child{border-top:0}
+.part .pq{font-weight:650}
+.work{background:#fff;border-left:4px solid var(--accent);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:15px}
+/* quiz */
+.checkpoint{border:2px solid var(--accent);background:linear-gradient(#fff,#fbfefc)}
+.checkpoint>h3::before{content:"✎ ";}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.qh{font-weight:650;margin-bottom:8px}
+.qh .qn{color:var(--accent);margin-right:6px}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;border:1px solid #d6d3ca;border-radius:10px;background:#fff;font-size:15px}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.ordlist{list-style:none;padding:0;margin:0}
+.ordlist li{display:flex;align-items:center;gap:8px;border:1px solid #d6d3ca;border-radius:10px;padding:7px 10px;margin:5px 0;background:#fff}
+.ordlist li .ix{font-weight:700;color:var(--accent);width:20px}
+.ordlist li .tx{flex:1}
+.ordlist li button{border:1px solid var(--line);background:#f6f5f1;border-radius:7px;width:40px;height:40px;flex:none}
+.ordlist li.right{border-color:var(--ok);background:var(--ok-soft)}
+.ordlist li.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.matchrow{display:grid;grid-template-columns:minmax(140px,1fr) 1.3fr;gap:10px;align-items:center;margin:5px 0}
+.matchrow .l{font-weight:600}
+.matchrow select.right{border-color:var(--ok);background:var(--ok-soft)}
+.matchrow select.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.qactions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.qsum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:14.5px}
+.navbtns{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+.credit{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;color:var(--muted)}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(440px,92vw);background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.08);z-index:50;transform:translateX(105%);transition:transform .3s;overflow:auto;padding:18px 20px}
+.drawer.open{transform:none}
+.drawer h3{margin-top:0}
+.numtable{width:100%;border-collapse:collapse;font-size:14px}
+.numtable td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+.numtable td:first-child{color:var(--muted);width:46%}
+.numtable td:last-child{font-weight:650}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:40;display:none}
+.scrim.on{display:block}
+.scorebanner{font-size:20px;font-weight:700;padding:16px;border-radius:12px;text-align:center;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two>*{min-width:0}
+.two.wide{grid-template-columns:1.35fr 1fr}
+.scen{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav#side{position:fixed;left:0;top:58px;z-index:45;width:280px;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px rgba(0,0,0,.1)}
+  nav#side.open{transform:none}
+  #menuBtn{display:block}
+  .prog .bar{width:70px}
+  .two,.two.wide{grid-template-columns:1fr}
+  .matchrow{grid-template-columns:1fr}
+  .matchrow select{width:100%}
+  .card{padding:14px 14px}
+  main{padding:18px 12px 60px}
+  .brand span{display:none}
+  .grid2x2{grid-template-columns:auto 1fr 1fr;font-size:14px}
+}
+@media (max-width:520px){ #numBtn .t{display:none} .prog{display:none} }
+@media (max-width:600px){
+  #fmSvg,#awSvg{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #fmSvg svg,#awSvg svg{min-width:520px;max-width:none}
+  #fmSvg::before,#awSvg::before{content:"← swipe sideways to see the whole diagram →";display:block;position:sticky;left:0;font-size:12px;color:var(--muted);padding:6px 10px 0;width:calc(100vw - 70px)}
+  .opt,.btn{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sitebar" style="background:#12263A;font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14px;padding:6px 18px;">
+  <a href="./" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:32px;">&larr; drrichasingh.in &middot; About this tool</a>
+</div>
+<header class="top">
+  <button id="menuBtn" aria-label="Open chapter list">☰</button>
+  <div class="brand"><b>Fermenters and Growth Kinetics</b><span>Interactive self-study tool – Developed by Dr. Richa Singh</span></div>
+  <div class="prog" title="Checkpoints attempted"><div class="bar"><i id="progFill"></i></div><span id="progTxt">0%</span></div>
+  <button id="numBtn" class="btn ghost small">📌 <span class="t">Equations &amp; numbers</span></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<nav id="side"></nav>
+<main id="main">
+<section class="chap" id="process" hidden>
+  <div class="kicker">Part A · Chapter 1</div>
+  <h2>Fermenters and the fermentation process</h2>
+  <p class="lead">A fermenter is a closed, controlled vessel in which a chosen microorganism turns raw material into product.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Tell a fermenter from a bioreactor.</li>
+    <li>Classify a fermentation by its objective.</li>
+    <li>Put the steps of a fermentation process in order and say what makes a good inoculum.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li>Fermenters are <b>closed vessels</b> with supporting accessories and <b>sensors</b> for temperature, pH, aeration and so on. They keep an <b>aseptic, strictly controlled</b> environment in which microbial cells make metabolites by bioconversion.</li>
+    <li>The terms are used interchangeably, but <b>fermenters</b> grow <b>microbial cells</b>, while <b>bioreactors</b> may grow microbial, plant, mammalian or animal cells.</li>
+    <li><b>Fermentation</b> is a complex set of reactions in which a specifically selected population of microorganisms converts material and energy into product within a controlled process environment.</li>
+    <li>By objective there are four types: production of <b>biomass</b> (SCP, baker’s yeast, <i>Lactobacillus</i>); <b>extracellular metabolites</b> (citric acid, ethanol, glutamic acid, vitamins, penicillin); <b>intracellular components</b> (enzymes, insulin, vaccines); and <b>transformation</b> of substrate into product (bread, wine, cheese, curd).</li>
+    <li>The <b>inoculum</b> (seed culture) must be healthy and pure, in a suitable <b>vegetative</b> form, free from contamination, and able to form the product.</li>
+  </ul></div></details>
+
+  <div class="card module">
+    <h3>The fermentation process, step by step</h3>
+    <p class="sub">Click each step to see what happens there.</p>
+    <div class="flow" id="flow"></div>
+    <div class="info" id="flowInfo">Click a step.</div>
+  </div>
+
+  <div class="card practice">
+    <h3>Sort the product</h3>
+    <p class="sub">Which type of fermentation makes each product? Keep going until you get ten in a row.</p>
+    <div class="sorter"><div class="sortcard" id="srtItem"></div><div class="opts4" id="srtOpts"></div><div id="srtFb"></div><div class="chips" id="srtScore"></div></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 1</h3><div class="quiz" data-quiz="process"></div></div>
+  <div class="navbtns"><span></span><button class="btn" data-go="design">Next: Fermenter design →</button></div>
+</section>
+<section class="chap" id="design" hidden>
+  <div class="kicker">Part A · Chapter 2</div>
+  <h2>Fermenter design and agitation</h2>
+  <p class="lead">Fermenters are first grouped by how they mix: with a mechanical stirrer, or by pumping liquid and gas.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Name the parts of a basic fermenter and say what each does.</li>
+    <li>Give four reasons why agitation is needed.</li>
+    <li>Compare a stirred tank fermenter with an airlift fermenter.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li><b>Stirred tank fermenters</b> have a mechanical stirrer with a variable number of impellers in the centre. Each impeller is about <b>1/3 of the vessel diameter</b>.</li>
+    <li>Agitation is needed for <b>homogenisation</b>, <b>suspension of solids</b>, <b>heat transfer</b>, <b>mass transfer</b> and <b>mixing of gases</b> in the medium.</li>
+    <li>Stirred tanks <b>cannot be used for immobilised cells or enzymes</b>, because the impellers damage them.</li>
+    <li><b>Forced convection fermenters</b> mix by moving liquid and gas with a pump. They have <b>no mechanical impellers</b>. Example: the <b>airlift fermenter</b>.</li>
+    <li>An airlift fermenter is a single container with a hollow <b>draft tube</b>. Air enters at the bottom through a <b>perforated disc</b> (sparger), lifts the medium up the tube, and the medium circulates back down outside it.</li>
+  </ul></div></details>
+
+  <div class="card module">
+    <h3>Explore a fermenter</h3>
+    <p class="sub">Choose a type, then click any part. Turn labels off to test yourself.</p>
+    <div class="row"><button class="btn small" id="fmSTR">Stirred tank</button><button class="btn small ghost" id="fmAL">Airlift</button><label style="font-size:14px;margin-left:auto"><input type="checkbox" id="fmLab" checked> Show labels</label></div>
+    <div class="two wide"><div class="svgwrap" id="fmSvg"></div><div><div class="info" id="fmInfo" style="margin-top:0">Click a part of the fermenter.</div>
+      <div class="scen" style="margin-top:10px"><b style="font-size:15px">Name the flashing part</b><div class="row"><select id="fmQ"></select><button class="btn small" id="fmQc">Check</button><button class="btn small ghost" id="fmQn">Next part</button></div><div id="fmQfb"></div></div></div></div>
+  </div>
+
+  <div class="card">
+    <h3>Stirred tank vs airlift</h3>
+    <div style="overflow-x:auto"><table class="cmp">
+      <tr><th></th><th>Stirred tank</th><th>Airlift (forced convection)</th></tr>
+      <tr><td>How it mixes</td><td>Motor-driven shaft with impellers (about 1/3 of vessel diameter)</td><td>Rising air bubbles push medium up a draft tube; it flows back down outside</td></tr>
+      <tr><td>Moving parts in the broth</td><td>Yes</td><td>No mechanical impellers</td></tr>
+      <tr><td>Air supply</td><td>Sparger below the impeller</td><td>Gas inlet with a perforated disc at the bottom</td></tr>
+      <tr><td>Immobilised cells or enzymes</td><td>Not suitable</td><td>Gentler mixing</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 2</h3><div class="quiz" data-quiz="design"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="process">← Back</button><button class="btn" data-go="culturing">Next: Culturing techniques →</button></div>
+</section>
+<section class="chap" id="culturing" hidden>
+  <div class="kicker">Part A · Chapter 3</div>
+  <h2>Submerged, surface and solid-state fermentation</h2>
+  <p class="lead">Fermenters are also grouped by where the cells grow: suspended in liquid, on the surface of liquid, or on a moist solid.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Describe submerged, liquid surface and solid-state fermentation.</li>
+    <li>List the advantages and disadvantages of each.</li>
+    <li>Tell a nutritional carrier substrate from an inert one.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li><b>Submerged</b>: cells are freely suspended in the medium. The medium is agitated, mixing air and nutrients and giving good contact between cell and substrate. Temperature, pH, O₂ use and CO₂ formation are controlled. Advantages: lower investment and labour costs, better process control, shorter fermentation time, less floor space, simpler operation and easier aseptic conditions at industrial scale.</li>
+    <li><b>Liquid surface</b>: microbes (often <b>filamentous fungi</b>) grow as a <b>mycelial mat</b> at the air–liquid interface on shallow trays of medium, <b>0.05–0.20 m</b> deep, in chambers with sterile air circulation. O₂ comes from the air, with no aeration or agitation. Used for <b>citric acid</b> (<i>Aspergillus niger</i>) and <b>vinegar</b> (<i>Acetobacter</i>).</li>
+    <li>Surface fermentation is easy to control (only chamber temperature and humidity), needs no agitation, the product separates easily from the mycelium, and the broth is concentrated by evaporation, so recovery is cheap. But it is <b>expensive to build</b> and <b>slow</b>, so productivity is low.</li>
+    <li><b>Solid-state (SSF)</b>: microbes grow on solid material with <b>no free liquid</b>. Moisture is absorbed in, or bound to, the solid matrix. SSF is a <b>solid–liquid–gas three-phase system</b> with gas as the continuous phase.</li>
+    <li><b>Nutritional carrier</b> substrates give both support and nutrients: wheat bran, soybean meal, straw, bagasse, sawdust. <b>Inert carrier</b> substrates are porous and hard to decompose and give support only, with nutrients supplied in a liquid held in the pores: polyurethane foam, macroporous resin, perlite, vermiculite.</li>
+  </ul></div></details>
+
+  <div class="card">
+    <h3>Comparison</h3>
+    <div style="overflow-x:auto"><table class="cmp">
+      <tr><th></th><th>Submerged</th><th>Liquid surface</th><th>Solid-state</th></tr>
+      <tr><td>Where cells grow</td><td>Suspended throughout the liquid</td><td>At the air–liquid interface, as a mat</td><td>On and in moist solid particles</td></tr>
+      <tr><td>Free water</td><td>Plenty</td><td>Shallow liquid layer</td><td>Little or none</td></tr>
+      <tr><td>Oxygen supply</td><td>Aeration and agitation</td><td>From the air above</td><td>Air through the gaps between particles</td></tr>
+      <tr><td>Typical organisms</td><td>Bacteria, yeast, fungi</td><td>Filamentous fungi, <i>Acetobacter</i></td><td>Filamentous fungi (best), some yeasts, actinomycetes, bacteria</td></tr>
+      <tr><td>Examples</td><td>Large industrial fermenters</td><td>Citric acid, vinegar</td><td>Products from bran, straw, bagasse</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card practice">
+    <h3>Nutritional or inert carrier?</h3>
+    <p class="sub">Classify each SSF substrate.</p>
+    <div class="sorter"><div class="sortcard" id="carItem"></div><div class="opts4" id="carOpts"></div><div id="carFb"></div><div class="chips" id="carScore"></div></div>
+  </div>
+
+  <div class="card practice">
+    <h3>Which technique fits?</h3>
+    <p class="sub">Read each scenario and choose the culturing technique it describes.</p>
+    <div id="scnBox"></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 3</h3><div class="quiz" data-quiz="culturing"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="design">← Back</button><button class="btn" data-go="ssf">Next: Factors in SSF →</button></div>
+</section>
+<section class="chap" id="ssf" hidden>
+  <div class="kicker">Part A · Chapter 4</div>
+  <h2>Factors affecting solid-state fermentation</h2>
+  <p class="lead">With almost no free water, SSF depends on water activity, particle size, aeration and, above all, getting rid of heat.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Distinguish dominant from characteristic microorganisms.</li>
+    <li>Define water activity and say which organisms grow at which values.</li>
+    <li>Explain how particle size, pH, aeration and heat affect SSF.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li><b>Dominant</b> microbes determine the SSF process and can sometimes be replaced by other microbes or their enzymes. <b>Characteristic</b> microbes decide product quality and <b>cannot</b> be replaced (e.g. <i>Propionibacterium freudenreichii</i> gives some cheeses their sharp flavour).</li>
+    <li><b>Water activity (a<sub>w</sub>)</b> = vapour pressure of the substrate’s unbound water ÷ vapour pressure of pure water at the same temperature. It predicts growth better than % moisture, which varies with the substrate.</li>
+    <li>a<sub>w</sub> below <b>0.9</b> does not support bacterial growth; <b>yeasts and fungi</b> can grow down to about <b>0.7</b>. Excess moisture makes particles clump, so aeration suffers.</li>
+    <li>Adding salts or sugars lowers a<sub>w</sub>. During fermentation a<sub>w</sub> changes as substrate is hydrolysed and carbohydrate oxidation produces water. It is controlled with sterile humidified air and intermittent water spraying.</li>
+    <li><b>Particle size</b>: small particles give more surface for colonisation, but very small or tightly packed particles close the gaps needed for air. Very large particles aerate well but use nutrients poorly.</li>
+    <li><b>pH</b> is normally not controlled in SSF; it is set when the substrate is prepared. Many substrates buffer, and urea with ammonium sulfate as N-source helps.</li>
+    <li><b>Aeration and agitation</b> remove CO₂ (which can inhibit growth), supply O₂, and control temperature and moisture. Too much agitation damages fungal hyphae and suppresses sporulation.</li>
+    <li><b>Heat</b>: with little water, temperature rises fast. Evaporative cooling removes <b>60–80%</b> of the heat; water spraying prevents drying; dry air, cooled trays and occasional mixing also help.</li>
+  </ul></div></details>
+
+  <div class="card module">
+    <h3>Water activity: who can grow?</h3>
+    <p class="sub">Move the slider to change the water activity of the substrate.</p>
+    <div class="sl"><label>Water activity a<sub>w</sub> <b id="awV">0.95</b></label><input type="range" id="aw" min="0.60" max="1.00" step="0.01" value="0.95"></div>
+    <div class="svgwrap" id="awSvg" style="margin-top:10px"></div>
+    <div class="info" id="awInfo"></div>
+  </div>
+
+  <div class="card module">
+    <h3>Particle size: finding the balance</h3>
+    <p class="sub">Change the particle size and watch the two effects pull against each other. The meters are a simple illustration, not measured data.</p>
+    <div class="sl"><label>Particle size <b id="psV">medium</b></label><input type="range" id="ps" min="0" max="100" value="50"></div>
+    <div class="two" style="margin-top:10px"><div class="svgwrap" id="psSvg"></div><div>
+      <div style="margin:4px 0"><b style="font-size:14px">Surface for microbes to colonise</b><div class="meter"><i id="psA"></i></div></div>
+      <div style="margin:12px 0 4px"><b style="font-size:14px">Air gaps for O₂ in and CO₂ out</b><div class="meter"><i id="psB"></i></div></div>
+      <div class="info" id="psInfo"></div></div></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 4</h3><div class="quiz" data-quiz="ssf"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="culturing">← Back</button><button class="btn" data-go="ssfr">Next: SSF bioreactors →</button></div>
+</section>
+<section class="chap" id="ssfr" hidden>
+  <div class="kicker">Part A · Chapter 5</div>
+  <h2>Types of SSF bioreactors</h2>
+  <p class="lead">SSF bioreactors fall into four groups, depending on two questions: is the bed mixed, and is air forced through it?</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Place each SSF bioreactor in Group I, II, III or IV.</li>
+    <li>Describe how each one is aerated and mixed.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li><b>Group I, tray</b>: many trays stacked with gaps in a chamber; conditioned air circulates around them. Mixing, if any, is infrequent and by hand. Trays of wood, bamboo, metal or plastic, open on top with perforated bottoms. Micro-perforated plastic bags belong here.</li>
+    <li><b>Group II, packed bed</b>: a vertical column on a perforated base plate; air is <b>blown up through the bed</b> (forced aeration). No mixing.</li>
+    <li><b>Group III, agitated drum</b>: a horizontal drum partly filled with substrate; air is blown through the <b>headspace</b>. In a <b>rotating drum</b> the whole drum turns; in a <b>stirred drum</b> paddles turn on a central shaft.</li>
+    <li><b>Group IV, mixed and forcefully aerated</b>: <b>stirred bed</b> (air forced up through a bed on a perforated plate, agitator from the top); <b>rocking drum</b> (three concentric cylinders, air from the centre through the bed); <b>air–solid fluidised bed</b> (air fast enough to make the bed behave like a fluid).</li>
+  </ul></div></details>
+
+  <div class="card module">
+    <h3>The four groups</h3>
+    <p class="sub">Click a group to see how it works.</p>
+    <div class="grid2x2" id="g22"></div>
+    <div class="two" style="margin-top:12px"><div class="svgwrap" id="g22Svg"></div><div class="info" id="g22Info" style="margin-top:0"></div></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 5</h3><div class="quiz" data-quiz="ssfr"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="ssf">← Back</button><button class="btn" data-go="batch">Next: Batch growth →</button></div>
+</section>
+<section class="chap" id="batch" hidden>
+  <div class="kicker">Part B · Chapter 6</div>
+  <h2>Batch fermentation and the growth curve</h2>
+  <p class="lead">In a batch, food is added once. Cells grow, use it up, and pass through four phases.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Name the three modes of operation: batch, fed-batch and continuous.</li>
+    <li>Describe the four phases of batch growth.</li>
+    <li>Calculate generations, generation time, k and μ.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li>By mode of operation, fermentation is <b>batch</b>, <b>fed-batch</b> or <b>continuous</b>.</li>
+    <li><b>Batch</b> is a <b>closed system</b>. At t = 0 sterile medium is inoculated; afterwards nothing is added except air, antifoam and acid/base for pH. Medium, biomass and metabolite concentrations all change.</li>
+    <li><b>Lag phase</b>: cells adapt to the new environment and induce new uptake systems. A <b>log-phase inoculum</b> at a suitable concentration gives a shorter lag.</li>
+    <li><b>Log (exponential) phase</b>: cells grow at a <b>constant, maximum</b> rate, independent of substrate concentration while substrate is plentiful.</li>
+    <li><b>Stationary phase</b>: substrate is used up or toxins form; growth slows or stops. Lysed cells release nutrients for survivors. Many useful metabolites are made here.</li>
+    <li><b>Death phase</b>: energy reserves are exhausted and cells die, often exponentially. Processes are usually stopped before this.</li>
+    <li><b>Growth rate</b> (dx/dt, g/L·h) is how fast biomass increases. <b>Specific growth rate</b> (μ, h⁻¹) is growth per gram of biomass: dx/dt = μx.</li>
+  </ul></div></details>
+  <div class="card"><h3>Equations</h3>
+    <div class="row"><span class="eq">dx/dt = μx</span><span class="eq">ln x<sub>t</sub> = ln x<sub>0</sub> + μt</span><span class="eq">t<sub>d</sub> = 0.693 / μ</span></div>
+    <div class="row"><span class="eq">N = N<sub>0</sub> · 2<sup>n</sup></span><span class="eq">n = (log N − log N<sub>0</sub>) / 0.301 ≈ 3.3 log(N/N<sub>0</sub>)</span></div>
+    <div class="row"><span class="eq">g = t / n</span><span class="eq">k = n / t = 1/g</span><span class="eq">μ = 0.693 / g = 0.693 k</span></div>
+  </div>
+
+  <div class="card module">
+    <h3>Batch simulator</h3>
+    <p class="sub">A very simple batch: set the starting food and cells, press Play, and watch the cells eat the substrate.</p>
+    <div class="slgrid">
+      <div class="sl"><label>Starting substrate S<sub>R</sub> <b><span id="bsSRv"></span> g/L</b></label><input type="range" id="bsSR" min="5" max="40" step="1" value="20"></div>
+      <div class="sl"><label>Starting biomass X<sub>0</sub> <b><span id="bsX0v"></span> g/L</b></label><input type="range" id="bsX0" min="0.05" max="1" step="0.05" value="0.1"></div>
+      <div class="sl"><label>Max growth rate μ<sub>max</sub> <b><span id="bsMuv"></span> h⁻¹</b></label><input type="range" id="bsMu" min="0.2" max="1" step="0.05" value="0.5"></div>
+      <div class="sl"><label>Yield Y <b><span id="bsYv"></span> g/g</b></label><input type="range" id="bsY" min="0.2" max="0.6" step="0.05" value="0.4"></div>
+    </div>
+    <div class="row"><button class="btn small" id="bsPlay">▶ Play</button><button class="btn small ghost" id="bsReset">Reset</button><label style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center">Time <input type="range" id="bsT" min="0" max="1000" value="0" style="flex:1"></label></div>
+    <div class="two wide"><div><div class="legend"><span><i style="background:var(--bio)"></i>Biomass x</span><span><i style="background:var(--sub)"></i>Substrate s</span></div><div class="svgwrap" id="bsSvg"></div></div>
+      <div><div class="svgwrap" id="bsTank"></div><div class="readout" id="bsRo"></div></div></div>
+    <div class="info" id="bsInfo"></div>
+  </div>
+
+  <div class="card practice">
+    <h3>Practice: generations and growth rates</h3>
+    <p class="sub">A new problem each time. Use the equations above; answers within 2% are accepted.</p>
+    <div class="prob" id="gpQ"></div>
+    <div class="row"><input type="number" step="any" id="gpA" placeholder="Your answer" style="width:160px"><span id="gpU"></span><button class="btn" id="gpC">Check</button><button class="btn ghost" id="gpW">Show working</button><button class="btn ghost" id="gpN">New problem</button></div>
+    <div id="gpFb"></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 6</h3><div class="quiz" data-quiz="batch"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="ssfr">← Back</button><button class="btn" data-go="kinetics">Next: Growth kinetics →</button></div>
+</section>
+<section class="chap" id="kinetics" hidden>
+  <div class="kicker">Part B · Chapter 7</div>
+  <h2>Substrate, yield and product kinetics</h2>
+  <p class="lead">Growth slows as substrate runs low (Monod), biomass made depends on substrate used (yield), and products follow growth or biomass.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Use the Monod equation and explain μ<sub>max</sub> and K<sub>s</sub>.</li>
+    <li>Use the yield factor to link biomass made to substrate used.</li>
+    <li>Tell growth-linked from non-growth-linked products.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li>μ depends on the growth-limiting substrate concentration <b>s</b>, the maximum specific growth rate <b>μ<sub>max</sub></b> and the substrate constant <b>K<sub>s</sub></b>: the <b>Monod equation</b> (Jacques Monod, 1940s). It assumes no other nutrient limits growth and no toxic by-products build up.</li>
+    <li><b>K<sub>s</sub></b> = s when μ = ½ μ<sub>max</sub>. It measures the organism’s <b>affinity</b> for the substrate and is usually tiny (<i>E. coli</i>: about 1.0 mg/L for glucose), so the slowing phase is short.</li>
+    <li>When s ≫ K<sub>s</sub>, μ ≈ μ<sub>max</sub> (zero order: independent of s). When s ≪ K<sub>s</sub>, μ depends on s (first order: very sensitive to s).</li>
+    <li>With two substrates, cells may show <b>diauxie</b>: two log phases separated by a second lag. The preferred substrate represses enzymes for the other (<b>catabolite repression</b>).</li>
+    <li><b>Yield factor Y</b> = g biomass made per g substrate used: x = Y(S<sub>R</sub> − s). It measures conversion efficiency and predicts the S<sub>R</sub> needed for a target biomass, but it is not a true constant (it changes with growth rate, pH, temperature and the limiting substrate).</li>
+    <li><b>Growth-linked products</b> (primary metabolites) are made by growing cells; q<sub>p</sub> rises with μ, so batch productivity is greatest at μ<sub>max</sub>. <b>Non-growth-linked products</b> (secondary metabolites) depend on biomass x and on keeping cells in the right physiological state.</li>
+  </ul></div></details>
+  <div class="card"><h3>Equations</h3>
+    <div class="row"><span class="eq">μ = μ<sub>max</sub> · s / (K<sub>s</sub> + s)</span><span class="eq">x = Y (S<sub>R</sub> − s) + X<sub>0</sub></span><span class="eq">−ds/dt = (1/Y) · dx/dt</span></div>
+  </div>
+
+  <div class="card module">
+    <h3>Monod explorer</h3>
+    <p class="sub">Slide the substrate concentration and watch μ follow the Monod curve.</p>
+    <div class="slgrid">
+      <div class="sl"><label>Substrate s <b><span id="moSv"></span> g/L</b></label><input type="range" id="moS" min="0" max="5" step="0.05" value="2"></div>
+      <div class="sl"><label>K<sub>s</sub> <b><span id="moKv"></span> g/L</b></label><input type="range" id="moK" min="0.1" max="1.5" step="0.1" value="0.5"></div>
+    </div>
+    <div class="two wide" style="margin-top:8px"><div class="svgwrap" id="moSvg"></div><div><div class="readout" id="moRo"></div><div class="info" id="moInfo"></div></div></div>
+  </div>
+
+  <div class="card module">
+    <h3>Growth-linked or not?</h3>
+    <p class="sub">Choose a product type to see how product (p) follows biomass (x) in a batch.</p>
+    <div class="row"><button class="btn small" id="pkG">Growth-linked</button><button class="btn small ghost" id="pkN">Non-growth-linked</button></div>
+    <div class="two"><div class="svgwrap" id="pkSvg"></div><div class="info" id="pkInfo" style="margin-top:0"></div></div>
+  </div>
+
+  <div class="card practice">
+    <h3>Solve it: the batch problem</h3>
+    <p class="sub">The lecture problem first. Press New numbers for a fresh version. Answer each part, then check or show the working.</p>
+    <div id="bpBox"></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 7</h3><div class="quiz" data-quiz="kinetics"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="batch">← Back</button><button class="btn" data-go="continuous">Next: Fed-batch &amp; continuous →</button></div>
+</section>
+<section class="chap" id="continuous" hidden>
+  <div class="kicker">Part B · Chapter 8</div>
+  <h2>Fed-batch and continuous fermentation</h2>
+  <p class="lead">Feeding during the run stretches the log phase. Feeding and harvesting continuously holds the culture at a steady state.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Explain why fed-batch is used and name its three types.</li>
+    <li>Define dilution rate and explain why μ = D at steady state.</li>
+    <li>Predict how s̄ and x̄ change with D and S<sub>R</sub>, and calculate D<sub>crit</sub>.</li></ul></div>
+  <details class="notes" open><summary>Key points</summary><div class="body"><ul>
+    <li><b>Fed-batch</b>: substrate is added in increments, prolonging the log phase and raising biomass. Many secondary metabolites are subject to <b>catabolite repression</b> by high glucose or N-compounds, so critical nutrients are fed in small doses. Feeding is controlled from indirect measurements (e.g. pH for organic acids). Used for <b>penicillin</b>.</li>
+    <li>Fed-batch types: <b>high cell density</b> (very concentrated feed, little volume change); <b>constantly fed</b> (constant feed rate, fixed or variable volume); <b>exponential fed</b> (feed rate rises with exponential growth, keeping μ and s constant for a long time).</li>
+    <li><b>Continuous</b> is an <b>open system</b>: sterile medium flows in and an equal volume of culture flows out. At a suitable feed rate a <b>steady state</b> forms, where new biomass = cells lost.</li>
+    <li><b>Dilution rate D = F/V</b>: the fraction of culture volume replaced each hour. At steady state <b>μ = D</b>, so continuous culture runs below μ<sub>max</sub> (μ<sub>max</sub> is reached only in batch).</li>
+    <li><b>Chemostat</b>: growth is limited by one nutrient (C, N, salts, O₂; or pH/temperature); feed and harvest rates are constant. It is <b>self-balancing</b>: raise D and s rises until μ matches D again.</li>
+    <li>If D &gt; μ<sub>max</sub>, cells leave faster than they grow: <b>washout</b>. The D at which x̄ = 0 is <b>D<sub>crit</sub></b>, where s̄ = S<sub>R</sub>.</li>
+    <li>Raising S<sub>R</sub> raises x̄; s̄ stays the same; D<sub>crit</sub> rises slightly.</li>
+    <li><b>Turbidostat</b>: biomass is held constant using a turbidity (photoelectric) sensor that switches the feed pump.</li>
+  </ul></div></details>
+  <div class="card"><h3>Equations</h3>
+    <div class="row"><span class="eq">D = F / V</span><span class="eq">μ = D (steady state)</span><span class="eq">s̄ = K<sub>s</sub>D / (μ<sub>max</sub> − D)</span></div>
+    <div class="row"><span class="eq">x̄ = Y (S<sub>R</sub> − s̄)</span><span class="eq">D<sub>crit</sub> = μ<sub>max</sub>S<sub>R</sub> / (K<sub>s</sub> + S<sub>R</sub>)</span></div>
+  </div>
+
+  <div class="card module">
+    <h3>Chemostat simulator</h3>
+    <p class="sub">Set the pump (dilution rate) and the feed concentration. The organism here has μ<sub>max</sub> = 0.7 h⁻¹, K<sub>s</sub> = 0.1 g/L and Y = 0.5, as in the lecture problem.</p>
+    <div class="slgrid">
+      <div class="sl"><label>Dilution rate D <b><span id="chDv"></span> h⁻¹</b></label><input type="range" id="chD" min="0.05" max="0.8" step="0.01" value="0.4"></div>
+      <div class="sl"><label>Feed substrate S<sub>R</sub> <b><span id="chSRv"></span> g/L</b></label><input type="range" id="chSR" min="5" max="40" step="1" value="10"></div>
+    </div>
+    <div class="two" style="margin-top:10px"><div class="svgwrap" id="chTank"></div><div><div class="readout" id="chRo"></div><div class="info" id="chInfo"></div></div></div>
+    <div style="margin-top:10px"><div class="legend"><span><i style="background:var(--bio)"></i>x̄ biomass</span><span><i style="background:var(--sub)"></i>s̄ substrate</span><span><i style="background:#222"></i>your D</span></div><div class="svgwrap" id="chSvg"></div></div>
+  </div>
+
+  <div class="card practice">
+    <h3>Solve it: the chemostat problem</h3>
+    <p class="sub">The lecture problem first. Press New numbers for a fresh version.</p>
+    <div id="cpBox"></div>
+  </div>
+
+  <div class="card checkpoint"><h3>Checkpoint 8</h3><div class="quiz" data-quiz="continuous"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="kinetics">← Back</button><button class="btn" data-go="cases">Next: Case studies →</button></div>
+</section>
+<style>
+.casehead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:30px 0 4px}
+.casehead .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--sub);color:#fff;border-radius:99px;padding:3px 10px}
+.casehead h3{margin:0;font-size:24px}
+.story p{margin:0 0 10px}
+.story .src{font-size:13px;color:var(--muted)}
+.learn{background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:14px 0}
+.learn ul{margin:6px 0 0;padding-left:20px}
+.factrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.fact{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fact b{display:block;font-size:19px}
+.fact span{font-size:12.5px;color:var(--muted)}
+.bub2{animation:rise2 2.4s linear infinite}
+@keyframes rise2{from{transform:translateY(0);opacity:.95}to{transform:translateY(-250px);opacity:.15}}
+.flowdash{stroke-dasharray:8 8;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.practval{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:4px 10px;display:inline-block;margin:4px 0}
+</style>
+<section class="chap" id="cases" hidden>
+  <div class="kicker">Part C · Chapter 9</div>
+  <h2>Case studies: two real processes</h2>
+  <p class="lead">Penicillin shows why a secondary metabolite needs fed-batch. Pruteen shows continuous culture in a giant airlift fermenter, and what happens when the economics don’t work.</p>
+  <div class="goals"><b>You should be able to</b><ul>
+    <li>Explain why penicillin is made by fed-batch and why its glucose must stay low.</li>
+    <li>Use yield and the Monod equation to plan a feeding strategy.</li>
+    <li>Explain why continuous culture and an airlift design suited single-cell protein.</li>
+    <li>Use D, s̄, x̄ and D<sub>crit</sub> on a real plant’s figures.</li></ul></div>
+  <div class="casehead"><span class="tag">Case study 1</span><h3>Penicillin: a fed-batch secondary metabolite</h3></div>
+  <div class="card story">
+    <p>The fungus <b><i>Penicillium chrysogenum</i></b> makes penicillin, one of the most widely used antibiotics. The process runs in two phases. First the fungus grows quickly and builds up mycelium, making very little penicillin. As the carbon source runs low, growth slows and penicillin production starts. Penicillin is a <b>secondary metabolite</b>, made mainly when the fungus is not growing fast.</p>
+    <p>The key problem is <b>glucose</b>. High glucose lowers penicillin output by <b>catabolite repression</b>: glucose stops the cell from making the penicillin-synthesising enzymes, although it does not stop enzymes that are already there from working. Older processes got round this by using <b>lactose</b>, a sugar the fungus uses only slowly. Modern processes feed glucose <b>slowly and continuously</b> instead, so there is enough for energy but never enough to cause repression.</p>
+    <p>During production, <b>phenylacetic acid</b> is added as a side-chain precursor so that the fungus makes <b>penicillin G</b>. The culture is kept at about 25–27 °C, and the run lasts about a week before the broth is filtered and the penicillin purified.</p>
+    <p><b>Scale-up brings its own trouble.</b> In a very large tank, mixing is not perfect: cells near the feed point meet high glucose and little oxygen, while cells elsewhere starve. Laboratory studies that mimic these zones found 10–30% lower titre, rate and yield, and sometimes complete batch failure.</p>
+    <div class="factrow">
+      <div class="fact"><b><i>P. chrysogenum</i></b><span>filamentous fungus</span></div>
+      <div class="fact"><b>Fed-batch</b><span>glucose fed slowly</span></div>
+      <div class="fact"><b>25–27 °C</b><span>culture temperature</span></div>
+      <div class="fact"><b>~1 week</b><span>length of a run</span></div>
+      <div class="fact"><b>Phenylacetic acid</b><span>precursor for penicillin G</span></div>
+    </div>
+    <p class="src">Sources: JoVE Science Education, <i>Industrial production of penicillin</i>; <i>J. Antibiotics</i> (1984) 37:781; <i>J. Ind. Microbiol.</i> 6:165; TU Delft scale-down studies of the industrial penicillin process.</p>
+  </div>
+
+  <div class="card module">
+    <h3>Feeding simulator: batch or fed-batch?</h3>
+    <p class="sub">Choose how the glucose is supplied, then press Play. The 7 days play over 30 seconds. Try different feed rates and find the one that gives the most penicillin in 7 days. <span class="practval">Simplified model with practice values, not plant data</span></p>
+    <div class="row"><button class="btn small ghost" id="pnB">All glucose at the start (90 g/L)</button><button class="btn small" id="pnF">Feed glucose slowly</button></div>
+    <div class="sl" id="pnFrBox"><label>Glucose feed rate <b><span id="pnFrV"></span> g/L per hour</b></label><input type="range" id="pnFr" min="0.2" max="2" step="0.1" value="0.5"></div>
+    <div class="row"><button class="btn small" id="pnPlay">▶ Play</button><button class="btn small ghost" id="pnReset">Reset</button><label style="font-size:14px;flex:1;display:flex;gap:8px;align-items:center">Day <input type="range" id="pnT" min="0" max="1000" value="1000" style="flex:1"></label></div>
+    <div class="legend"><span><i style="background:var(--sub)"></i>Glucose left (g/L)</span><span><i style="background:var(--bio)"></i>Biomass (g/L)</span><span><i style="background:var(--pro)"></i>Penicillin (g/L)</span></div>
+    <div class="two wide"><div class="svgwrap" id="pnSvg"></div><div>
+      <div style="margin:2px 0 4px"><b style="font-size:14px">Glucose repression of penicillin enzymes</b><div class="meter"><i id="pnRep"></i></div></div>
+      <div class="readout" id="pnRo"></div><div class="info" id="pnInfo"></div></div></div>
+  </div>
+
+  <div class="card practice">
+    <h3>Your turn: plan the feed</h3>
+    <p class="sub"><span class="practval">Practice values: Y = 0.45 g/g, μ<sub>max</sub> = 0.1 h⁻¹, K<sub>s</sub> = 0.006 g/L</span></p>
+    <div id="c1Box"></div>
+  </div>
+
+  <div class="learn"><b>What you learned from case study 1</b><ul>
+    <li>Secondary metabolites are non-growth-linked, so the process has a growth phase and a production phase (Chapters 6 and 7).</li>
+    <li>Catabolite repression is the reason penicillin needs <b>fed-batch</b> rather than batch (Chapter 8).</li>
+    <li>Monod shows that slow growth needs a <b>very low</b> residual glucose, which only careful feeding can hold.</li>
+    <li>Feeding too slowly starves the fungus; feeding too fast brings back repression. The best feed rate lies in between.</li>
+  </ul></div>
+  <div class="card checkpoint"><h3>Checkpoint 9a: Penicillin</h3><div class="quiz" data-quiz="case1"></div></div>
+  <div class="casehead"><span class="tag">Case study 2</span><h3>Pruteen: single-cell protein by continuous airlift culture</h3></div>
+  <div class="card story">
+    <p>In the 1970s, the chemical company <b>ICI</b> set out to make protein for animal feed from bacteria instead of from soya beans or fishmeal. It chose the bacterium <b><i>Methylophilus methylotrophus</i></b>, grown on <b>methanol</b> as its only carbon and energy source, with <b>ammonia</b> as the nitrogen source. The dried cells, sold as <b>Pruteen</b>, were about 72% protein.</p>
+    <p><b>Why continuous culture?</b> ICI wanted the highest possible output of a cheap product, so it ran the fermenter continuously with the dilution rate close to the organism’s maximum growth rate. Continuous culture had a second advantage: slower-growing contaminants are simply washed out of the system, lowering the risk of infection.</p>
+    <p><b>The fermenter</b> was a <b>pressure-cycle airlift</b>: a tall loop with a rising limb (the <b>riser</b>) and a falling limb (the <b>downcomer</b>). Air injected at the bottom of the riser makes the broth there lighter, so it rises and the whole loop circulates with no impeller. Because the vessel is so tall, the liquid at the bottom is under high hydrostatic pressure, which pushes more oxygen into solution; near the top the pressure falls and CO₂ escapes. A heat exchanger in the downcomer removes the heat of fermentation.</p>
+    <p><b>The plant</b> at Billingham, UK, was designed for <b>5 × 10<sup>7</sup> kg (50,000 × 10<sup>3</sup> kg) a year</b> and cost about £40 million. Its fermenter was built in Dunkirk and shipped to Billingham in one piece. It held a working volume of about <b>1.5 × 10<sup>6</sup> L (1,500 m³)</b> and stood <b>more than 50 m</b> high, at the time the largest of its kind in the world. It produced about <b>7 kg of dry cells per hour from each cubic metre</b> of broth and used about <b>2 kg of methanol per kg</b> of product.</p>
+    <p><b>Recovery:</b> the cells are only about 1 µm across, so they were first made to clump together. A simple centrifuge then recovered 99% of them as a paste of 25% solids, which was dried to powder or pellets.</p>
+    <p><b>The ending:</b> technically the process worked, but Pruteen could not compete on price with soya-bean meal, and it was discontinued in the late 1980s.</p>
+    <div class="factrow">
+      <div class="fact"><b><i>M. methylotrophus</i></b><span>bacterium</span></div>
+      <div class="fact"><b>Methanol + NH₃</b><span>carbon and nitrogen</span></div>
+      <div class="fact"><b>Continuous</b><span>pressure-cycle airlift</span></div>
+      <div class="fact"><b>7 kg/m³·h</b><span>productivity</span></div>
+      <div class="fact"><b>2 kg / kg</b><span>methanol per kg of product</span></div>
+      <div class="fact"><b>~72%</b><span>protein</span></div>
+    </div>
+    <p class="src">Sources: H. J. Young (ICI), <i>Fermentation protein from methanol</i>, UNIDO; Westlake (1986) <i>Chem. Ing. Tech.</i> 58:934; <i>Nature</i> 284:503 (1980); Microbiology Society, <i>Mycoprotein production and food sustainability</i> (2018); Science Museum Group collection, Pruteen sample.</p>
+  </div>
+
+  <div class="card practice">
+    <h3>Your turn: run the numbers on a real plant</h3>
+    <p class="sub">Plant figures from the sources above. <span class="practval">Practice values: μ<sub>max</sub> = 0.5 h⁻¹, K<sub>s</sub> = 0.01 g/L, D = 0.2 h⁻¹</span></p>
+    <div id="c2Box"></div>
+  </div>
+
+  <div class="learn"><b>What you learned from case study 2</b><ul>
+    <li>Continuous culture suits a cheap, high-volume product: D sets output, and contaminants wash out (Chapter 8).</li>
+    <li>Productivity = D × x̄, but pushing D towards D<sub>crit</sub> risks washout.</li>
+    <li>An airlift needs no impeller, and a tall vessel improves oxygen transfer (Chapter 2).</li>
+    <li>Yield links the raw-material bill to output: 2 kg methanol per kg of product means Y ≈ 0.5 (Chapter 7).</li>
+    <li>A process can succeed biologically and still fail commercially.</li>
+  </ul></div>
+  <div class="card checkpoint"><h3>Checkpoint 9b: Pruteen</h3><div class="quiz" data-quiz="case2"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="continuous">← Back</button><button class="btn" data-go="final">Next: Final assessment →</button></div>
+</section>
+<section class="chap" id="final" hidden>
+  <div class="kicker">Final assessment</div>
+  <h2>Test yourself</h2>
+  <p class="lead">23 mixed questions covering every chapter and both case studies. Answer them all, then submit to see your score, the explanations and a review of your mistakes. Each retake shuffles the options.</p>
+  <div class="card checkpoint"><h3>Final assessment</h3><div class="quiz" data-quiz="final" data-mode="exam"></div></div>
+  <div class="navbtns"><button class="btn ghost" data-go="cases">← Back</button><span></span></div>
+</section>
+
+<footer class="credit"><div style="margin-bottom:10px">Used this tool? Tell us what you think: <a class="btn small" target="_blank" rel="noopener" href="https://forms.gle/EgHQEax5E97hxmTH9" style="text-decoration:none;display:inline-block;margin-left:6px">📝 Give feedback</a></div>This interactive pedagogical tool is developed by <b>Dr. Richa Singh</b>, Department of Biotechnology, SIESASCS, Mumbai.</footer>
+</main>
+</div>
+
+<aside class="drawer" id="numbers" aria-label="Equations and numbers">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>📌 Equations &amp; numbers</h3><button class="btn small ghost" id="numClose">Close</button></div>
+  <table class="numtable">
+    <tr><td>Impeller diameter</td><td>≈ 1/3 of vessel diameter</td></tr>
+    <tr><td>Surface fermentation medium depth</td><td>0.05–0.20 m</td></tr>
+    <tr><td>a<sub>w</sub> limit for bacteria</td><td>below 0.9: no growth</td></tr>
+    <tr><td>a<sub>w</sub> limit for yeasts and fungi</td><td>about 0.7</td></tr>
+    <tr><td>Heat removed by evaporative cooling (SSF)</td><td>60–80%</td></tr>
+    <tr><td>Growth</td><td>dx/dt = μx</td></tr>
+    <tr><td>Log-phase line</td><td>ln x<sub>t</sub> = ln x<sub>0</sub> + μt</td></tr>
+    <tr><td>Doubling time</td><td>t<sub>d</sub> = 0.693/μ</td></tr>
+    <tr><td>Cell number</td><td>N = N<sub>0</sub>·2<sup>n</sup></td></tr>
+    <tr><td>Generations</td><td>n = 3.3 log(N/N<sub>0</sub>)</td></tr>
+    <tr><td>Generation time, rate constant</td><td>g = t/n, k = 1/g, μ = 0.693k</td></tr>
+    <tr><td>Monod</td><td>μ = μ<sub>max</sub>s/(K<sub>s</sub> + s)</td></tr>
+    <tr><td>K<sub>s</sub>, <i>E. coli</i> on glucose</td><td>≈ 1.0 mg/L</td></tr>
+    <tr><td>Yield</td><td>x = Y(S<sub>R</sub> − s) + X<sub>0</sub></td></tr>
+    <tr><td>Substrate use</td><td>−ds/dt = (1/Y)·dx/dt</td></tr>
+    <tr><td>Dilution rate</td><td>D = F/V; μ = D at steady state</td></tr>
+    <tr><td>Steady-state substrate</td><td>s̄ = K<sub>s</sub>D/(μ<sub>max</sub> − D)</td></tr>
+    <tr><td>Steady-state biomass</td><td>x̄ = Y(S<sub>R</sub> − s̄)</td></tr>
+    <tr><td>Critical dilution rate</td><td>D<sub>crit</sub> = μ<sub>max</sub>S<sub>R</sub>/(K<sub>s</sub> + S<sub>R</sub>)</td></tr>
+  </table>
+</aside>
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function svgWrap(w, h, inner) { return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`; }
+function txt(x, y, s, a = '') { return `<text x="${x}" y="${y}" ${a}>${s}</text>`; }
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const f = (v, d) => { if (!isFinite(v)) return '—'; if (d != null) return v.toFixed(d); const a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toFixed(3); };
+const close2 = (v, a) => isFinite(v) && Math.abs(v - a) <= Math.max(0.02 * Math.abs(a), 1e-9);
+const C = { bio: '#1d9a5b', sub: '#d07a00', pro: '#4a55c9', acc: '#c9346b', ink: '#1d2330', mute: '#5b6475', line: '#e3e1da', broth: '#f6cf74' };
+
+/* ================= storage ================= */
+const KEY = 'ferm-tutor-v1';
+let store = { attempted: {}, best: null };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) store = Object.assign(store, s); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+/* ================= chapters & nav ================= */
+const CH = [
+  { id: 'process', n: '1', t: 'Fermenters & the process', g: 'Part A · Fermenters' },
+  { id: 'design', n: '2', t: 'Fermenter design' },
+  { id: 'culturing', n: '3', t: 'Culturing techniques' },
+  { id: 'ssf', n: '4', t: 'Factors in SSF' },
+  { id: 'ssfr', n: '5', t: 'SSF bioreactors' },
+  { id: 'batch', n: '6', t: 'Batch growth', g: 'Part B · Growth kinetics' },
+  { id: 'kinetics', n: '7', t: 'Monod, yield & products' },
+  { id: 'continuous', n: '8', t: 'Fed-batch & continuous' },
+  { id: 'cases', n: '9', t: 'Penicillin & Pruteen', g: 'Part C · Case studies' },
+  { id: 'final', n: '★', t: 'Final assessment', g: 'Test' }
+];
+const chById = id => CH.find(c => c.id === id);
+let current = 'process';
+function renderNav() {
+  const nav = $('#side'); nav.innerHTML = '';
+  CH.forEach(c => {
+    if (c.g) nav.appendChild(el('div', 'navgroup', c.g));
+    const done = c.id === 'cases' ? !!(store.attempted.case1 && store.attempted.case2) : !!store.attempted[c.id];
+    const b = el('button', 'navitem' + (c.id === current ? ' active' : '') + (done ? ' done' : ''), `<span class="num">${done ? '✓' : c.n}</span><span>${c.t}</span>`);
+    b.onclick = () => { location.hash = c.id; closeMenu(); };
+    nav.appendChild(b);
+  });
+  nav.appendChild(el('div', 'sidenote', 'Your progress is saved in this browser.'));
+  const pct = Math.round(CH.filter(c => c.id === 'cases' ? store.attempted.case1 && store.attempted.case2 : store.attempted[c.id]).length / CH.length * 100);
+  $('#progFill').style.width = pct + '%'; $('#progTxt').textContent = pct + '%';
+}
+const showHooks = {};
+function show(id) {
+  if (!chById(id)) id = 'process';
+  current = id;
+  $$('section.chap').forEach(s => s.hidden = s.id !== id);
+  if (showHooks[id]) showHooks[id]();
+  renderNav(); window.scrollTo(0, 0); setTimeout(() => window.scrollTo(0, 0), 50);
+}
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+$$('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+function closeMenu() { $('#side').classList.remove('open'); $('#scrim').classList.remove('on'); }
+$('#menuBtn').onclick = () => { $('#side').classList.add('open'); $('#scrim').classList.add('on'); };
+$('#scrim').onclick = () => { closeMenu(); $('#numbers').classList.remove('open'); };
+$('#numBtn').onclick = () => { $('#numbers').classList.add('open'); $('#scrim').classList.add('on'); };
+$('#numClose').onclick = () => { $('#numbers').classList.remove('open'); $('#scrim').classList.remove('on'); };
+
+/* ================= QUIZ DATA ================= */
+const TF = (q, a, ex) => ({ t: 'mcq', q, o: ['True', 'False'], a: a ? 0 : 1, ex, fixed: true });
+const QZ = {
+process: [
+  { t: 'mcq', q: 'What is the main difference between a fermenter and a bioreactor?', o: ['Fermenters grow microbial cells; bioreactors may grow microbial, plant, mammalian or animal cells', 'Fermenters are open vessels; bioreactors are closed', 'Bioreactors have no sensors', 'Fermenters are used only for food'], a: 0, ex: 'The terms are often used interchangeably, but a fermenter is for microbial cells and a bioreactor can hold any type of cell.' },
+  { t: 'match', q: 'Match each product to the type of fermentation.', pairs: [['Baker’s yeast', 'Biomass'], ['Citric acid', 'Extracellular metabolite'], ['Insulin', 'Intracellular component'], ['Cheese', 'Transformation of substrate']], ex: 'Biomass: SCP, baker’s yeast, <i>Lactobacillus</i>. Extracellular: citric acid, ethanol, glutamic acid, vitamins, penicillin. Intracellular: enzymes, insulin, vaccines. Transformation: bread, wine, cheese, curd.' },
+  { t: 'order', q: 'Put the steps of a fermentation process in order.', items: ['Preparation of microbial culture', 'Media preparation', 'Sterilisation of media and equipment', 'Inoculation', 'Production stage', 'Downstream processing'], ex: 'Culture, media, sterilisation, inoculation, production, then recovery and purification.' },
+  { t: 'mcq', q: 'In what form should an inoculum be?', o: ['Vegetative (log-phase) form', 'Spores only', 'Dead cells', 'Any form, as long as it is concentrated'], a: 0, ex: 'A healthy, pure, vegetative culture with the right metabolic capacity starts producing quickly.' },
+  TF('Downstream processing includes treatment and disposal of effluents.', true, 'True. It covers recovery, purification and packaging of the product, and effluent treatment and disposal.')
+],
+design: [
+  { t: 'mcq', q: 'What is the usual diameter of an impeller in a stirred tank fermenter?', o: ['About 1/3 of the vessel diameter', 'About 1/10 of the vessel diameter', 'Equal to the vessel diameter', 'About 2/3 of the vessel diameter'], a: 0, ex: 'Impellers are about one-third of the vessel diameter.' },
+  { t: 'mcq', q: 'Which of these is NOT a reason for agitation?', o: ['Sterilising the medium', 'Heat transfer', 'Mass transfer', 'Suspension of solids'], a: 0, ex: 'Agitation homogenises, suspends solids, and improves heat transfer, mass transfer and mixing of gases. Sterilisation is a separate step.' },
+  { t: 'mcq', q: 'Why are stirred tank fermenters unsuitable for immobilised cells or enzymes?', o: ['The impellers damage them', 'They cannot be aerated', 'They cannot be sterilised', 'They have no temperature control'], a: 0, ex: 'Mechanical impellers break up immobilised particles.' },
+  { t: 'mcq', q: 'What drives circulation in an airlift fermenter?', o: ['Air entering at the bottom lifts the medium up the draft tube', 'A propeller inside the draft tube', 'Gravity alone', 'A magnetic stirrer'], a: 0, ex: 'Air through a perforated disc at the bottom lifts the medium; it flows back down outside the draft tube.' },
+  { t: 'match', q: 'Match each part to its job.', pairs: [['Baffle', 'Stops the broth swirling as a whole and improves mixing'], ['Sparger', 'Releases air as fine bubbles'], ['Cooling jacket', 'Removes heat'], ['Antifoam line', 'Controls foaming']], ex: 'Baffles break the vortex, the sparger disperses air, the jacket removes metabolic heat and antifoam controls foam.' }
+],
+culturing: [
+  { t: 'mcq', q: 'In liquid surface fermentation, where do the microbes grow?', o: ['At the air–liquid interface, as a mat', 'Suspended throughout the liquid', 'On solid particles with no free water', 'On the walls of a stirred tank'], a: 0, ex: 'Filamentous fungi form a mycelial mat on shallow trays of medium.' },
+  { t: 'num', q: 'What is the maximum depth (in m) of medium used in liquid surface fermentation trays?', a: 0.2, tol: 0.001, unit: 'm', ex: 'The medium is 0.05–0.20 m deep: shallow, so oxygen from the air can reach the surface mat.' },
+  { t: 'mcq', q: 'Which product is made by surface fermentation with <i>Aspergillus niger</i>?', o: ['Citric acid', 'Vinegar', 'Insulin', 'Penicillin'], a: 0, ex: 'Citric acid by <i>A. niger</i>; vinegar by <i>Acetobacter</i>.' },
+  { t: 'mcq', q: 'What is the main disadvantage of surface fermentation?', o: ['Expensive to build, and slow, so productivity is low', 'Needs heavy agitation', 'Product is hard to separate from the cells', 'Hard to control temperature'], a: 0, ex: 'It is easy to control and product recovery is cheap, but the chambers are costly and fermentation is slow.' },
+  { t: 'mcq', q: 'Which is an inert carrier substrate for SSF?', o: ['Polyurethane foam', 'Wheat bran', 'Bagasse', 'Soybean meal'], a: 0, ex: 'Inert carriers (polyurethane foam, resin, perlite, vermiculite) give support only; nutrients come from liquid in the pores.' },
+  TF('SSF is a two-phase system of solid and liquid.', false, 'False. It is a solid–liquid–gas three-phase system, with gas as the continuous phase and almost no free water.')
+],
+ssf: [
+  { t: 'mcq', q: 'Water activity (a<sub>w</sub>) is the ratio of…', o: ['the vapour pressure of the substrate’s unbound water to that of pure water at the same temperature', 'the mass of water to the mass of dry substrate', 'bound water to free water', 'water added to water evaporated'], a: 0, ex: 'a<sub>w</sub> measures how available the water is, which predicts growth better than % moisture.' },
+  { t: 'mcq', q: 'An SSF substrate has a<sub>w</sub> = 0.8. Which organisms can grow?', o: ['Yeasts and fungi, but not bacteria', 'Bacteria only', 'Bacteria, yeasts and fungi', 'Nothing can grow'], a: 0, ex: 'Below 0.9 bacteria cannot grow; yeasts and fungi can grow down to about 0.7.' },
+  { t: 'mcq', q: 'Why are very small, tightly packed particles undesirable?', o: ['They close the gaps between particles, so aeration suffers', 'They have too little surface area', 'They are too expensive', 'They raise water activity above 1'], a: 0, ex: 'Small particles give more surface, but close packing removes the voids that air needs.' },
+  { t: 'mcq', q: 'How much of the heat in SSF is removed by evaporative cooling?', o: ['60–80%', '10–20%', 'About 5%', '100%'], a: 0, ex: 'Evaporation removes 60–80% of the heat; water spraying stops the substrate drying out.' },
+  { t: 'mcq', q: 'What is the risk of too much agitation in SSF?', o: ['It damages fungal hyphae and suppresses sporulation', 'It lowers the oxygen supply', 'It raises water activity', 'It sterilises the substrate'], a: 0, ex: 'Mixing helps O₂ transfer and reduces compaction, but excessive agitation harms fungi.' },
+  { t: 'mcq', q: 'Which microbes cannot be replaced, because they decide product quality?', o: ['Characteristic microbes', 'Dominant microbes', 'Contaminants', 'Any bacteria'], a: 0, ex: 'Dominant microbes determine the process and can sometimes be replaced; characteristic microbes cannot.' }
+],
+ssfr: [
+  { t: 'match', q: 'Match each bioreactor to its group.', pairs: [['Tray bioreactor', 'Group I'], ['Packed bed', 'Group II'], ['Rotating drum', 'Group III'], ['Air–solid fluidised bed', 'Group IV']], ex: 'I: not mixed, not forcefully aerated. II: forced air, not mixed. III: mixed, air through the headspace. IV: mixed and forcefully aerated.' },
+  { t: 'mcq', q: 'In a packed-bed bioreactor, how is air supplied?', o: ['Blown up through a perforated base plate and the bed', 'Through the headspace only', 'By diffusion from open trays', 'By rotating the column'], a: 0, ex: 'Forced aeration through the bed, with no mixing: Group II.' },
+  { t: 'mcq', q: 'How does a stirred drum differ from a rotating drum?', o: ['The body stays still and paddles on a central shaft mix the bed', 'It has no air supply', 'It is vertical', 'It holds liquid medium'], a: 0, ex: 'In a rotating drum the whole drum turns; in a stirred drum paddles or scrapers turn inside a stationary drum.' },
+  TF('Micro-perforated plastic bags containing substrate belong to the tray-type group.', true, 'True. Like trays, they have no forced aeration and little or no mixing.')
+],
+batch: [
+  { t: 'mcq', q: 'Which statement about batch fermentation is correct?', o: ['It is a closed system; only air, antifoam and acid/base are added after inoculation', 'Fresh medium is added continuously', 'Substrate is added in increments', 'Biomass concentration stays constant'], a: 0, ex: 'Batch is closed, so medium composition and biomass change over time.' },
+  { t: 'order', q: 'Put the phases of batch growth in order.', items: ['Lag phase', 'Log (exponential) phase', 'Stationary phase', 'Death phase'], ex: 'Lag, log, stationary, death.' },
+  { t: 'mcq', q: 'How can the lag phase be shortened?', o: ['Use a log-phase culture at a suitable concentration as inoculum', 'Use an old stationary-phase culture', 'Add the inoculum at a very low concentration', 'Stop aeration'], a: 0, ex: 'Cells already growing actively adapt quickly.' },
+  { t: 'num', q: 'You start with 100 cells. How many cells are there after 5 generations?', a: 3200, tol: 0, unit: 'cells', ex: 'N = N₀·2ⁿ = 100 × 32 = 3200.' },
+  { t: 'num', q: '10 generations take 200 minutes. What is the generation time?', a: 20, tol: 0, unit: 'min', ex: 'g = t/n = 200/10 = 20 min.' },
+  { t: 'mcq', q: 'What is the difference between growth rate and specific growth rate?', o: ['Growth rate is dx/dt (g/L·h); specific growth rate μ is growth per unit biomass (h⁻¹)', 'They are the same thing', 'Specific growth rate is measured in g/L', 'Growth rate applies only to bacteria'], a: 0, ex: 'dx/dt = μx: the growth rate is μ multiplied by the biomass present.' },
+  { t: 'mcq', q: 'When ln x is plotted against time during the log phase, you get…', o: ['a straight line with slope μ', 'a curve that flattens', 'a horizontal line', 'a line with slope 0.693'], a: 0, ex: 'ln x = ln x₀ + μt.' }
+],
+kinetics: [
+  { t: 'mcq', q: 'K<sub>s</sub> is the substrate concentration at which…', o: ['μ = ½ μ<sub>max</sub>', 'μ = μ<sub>max</sub>', 'growth stops', 'substrate runs out'], a: 0, ex: 'K<sub>s</sub> measures affinity: a small K<sub>s</sub> means high affinity.' },
+  { t: 'mcq', q: 'When s is much larger than K<sub>s</sub>, growth is…', o: ['at μ<sub>max</sub>, independent of s (zero order)', 'first order in s', 'zero', 'negative'], a: 0, ex: 'Plenty of substrate: the cells grow at their top speed.' },
+  { t: 'mcq', q: 'Two log phases separated by a second lag phase are called…', o: ['diauxie', 'washout', 'fed-batch', 'catabolite activation'], a: 0, ex: 'The preferred substrate represses breakdown of the second (catabolite repression); enzymes for the second are induced during the second lag.' },
+  { t: 'num', q: 'μ<sub>max</sub> = 0.5 h⁻¹, K<sub>s</sub> = 0.5 g/L, s = 1 g/L. What is μ?', a: 0.333, tol: 0.005, unit: 'h⁻¹', ex: 'μ = 0.5 × 1/(0.5 + 1) = 0.333 h⁻¹.' },
+  { t: 'num', q: 'Y = 0.4 g/g, S<sub>R</sub> = 20 g/L, s = 1 g/L, X₀ = 0.1 g/L. What is x?', a: 7.7, tol: 0.02, unit: 'g/L', ex: 'x = 0.4 × (20 − 1) + 0.1 = 7.7 g/L.' },
+  { t: 'mcq', q: 'For a growth-linked product, batch productivity is greatest when…', o: ['cells grow at μ<sub>max</sub>', 'growth has stopped', 'the culture is dying', 'substrate is zero'], a: 0, ex: 'q<sub>p</sub> rises with μ, so productivity peaks at μ<sub>max</sub>.' },
+  TF('The yield factor Y is a fixed constant for an organism.', false, 'False. Y changes with growth rate, pH, temperature, the limiting substrate and the concentration of substrate in excess.')
+],
+continuous: [
+  { t: 'mcq', q: 'Why is fed-batch used for penicillin production?', o: ['High glucose causes catabolite repression of secondary metabolites, so nutrients are fed in small doses', 'Penicillin is growth-linked', 'It avoids sterilisation', 'It keeps μ at μ<sub>max</sub>'], a: 0, ex: 'Feeding small doses avoids repression while extending the productive phase.' },
+  { t: 'match', q: 'Match each fed-batch type to its feeding pattern.', pairs: [['High cell density', 'Very concentrated feed, little change in volume'], ['Constantly fed', 'Constant feed rate of limiting substrate'], ['Exponential fed', 'Feed rate rises with exponential growth']], ex: 'Exponential feeding keeps μ and substrate concentration constant for a long time.' },
+  { t: 'num', q: 'A 3 L chemostat is fed at 1.2 L/h. What is the dilution rate?', a: 0.4, tol: 0.001, unit: 'h⁻¹', ex: 'D = F/V = 1.2/3 = 0.4 h⁻¹.' },
+  { t: 'mcq', q: 'At steady state in a chemostat, μ equals…', o: ['D', 'μ<sub>max</sub>', 'K<sub>s</sub>', 'zero'], a: 0, ex: 'New biomass exactly replaces cells washed out.' },
+  { t: 'mcq', q: 'D is raised a little (still below D<sub>crit</sub>). At the new steady state…', o: ['s̄ is higher and x̄ is lower', 's̄ is lower and x̄ is higher', 'both are unchanged', 'the culture washes out'], a: 0, ex: 'Cells must grow faster, so more substrate is left and less becomes biomass.' },
+  { t: 'mcq', q: 'S<sub>R</sub> is raised at the same D. At the new steady state…', o: ['x̄ rises and s̄ stays the same', 's̄ rises and x̄ stays the same', 'both rise', 'D<sub>crit</sub> falls'], a: 0, ex: 's̄ = K<sub>s</sub>D/(μ<sub>max</sub> − D) has no S<sub>R</sub>; x̄ = Y(S<sub>R</sub> − s̄) rises. D<sub>crit</sub> rises slightly.' },
+  { t: 'num', q: 'μ<sub>max</sub> = 0.7 h⁻¹, K<sub>s</sub> = 0.1 g/L, S<sub>R</sub> = 10 g/L. What is D<sub>crit</sub>?', a: 0.693, tol: 0.01, unit: 'h⁻¹', ex: 'D<sub>crit</sub> = 0.7 × 10/(0.1 + 10) = 0.693 h⁻¹.' },
+  { t: 'mcq', q: 'How does a turbidostat differ from a chemostat?', o: ['It holds biomass constant using a turbidity sensor that switches the feed pump', 'It has no feed', 'It is a closed system', 'It limits growth with one nutrient at a constant feed rate'], a: 0, ex: 'A chemostat limits growth through one nutrient at a fixed feed rate; a turbidostat controls feed to hold turbidity (biomass) constant.' }
+],
+case1: [
+  { t: 'mcq', q: 'Why is glucose fed slowly in penicillin production instead of all at the start?', o: ['High glucose represses formation of the penicillin-synthesising enzymes (catabolite repression)', 'Glucose cannot be sterilised', 'Glucose causes too much foam', 'Penicillin is made only at μ<sub>max</sub>'], a: 0, ex: 'Keeping glucose low avoids catabolite repression while still supplying energy.' },
+  TF('Glucose stops penicillin enzymes that are already made from working.', false, 'False. Glucose represses the formation of the enzymes but does not affect the activity of enzymes already present.'),
+  { t: 'mcq', q: 'Which precursor is added so that the fungus makes penicillin G?', o: ['Phenylacetic acid', 'Lactose', 'Methanol', 'Ammonia'], a: 0, ex: 'Phenylacetic acid provides the side chain of penicillin G.' },
+  { t: 'mcq', q: 'When is most of the penicillin made?', o: ['After rapid growth, when growth has slowed', 'During the lag phase', 'During the fastest growth', 'After the fungus has died'], a: 0, ex: 'Penicillin is a secondary metabolite and is non-growth-linked.' },
+  { t: 'mcq', q: 'Why do very large penicillin fermenters often give lower titres than small ones?', o: ['Imperfect mixing leaves zones of high glucose and low oxygen near the feed point', 'Large tanks cannot be sterilised', 'The fungus cannot grow in tanks above 1 m³', 'Phenylacetic acid evaporates'], a: 0, ex: 'Studies that mimic these zones found 10–30% lower titre, rate and yield.' }
+],
+case2: [
+  { t: 'mcq', q: 'Why did ICI choose continuous culture for Pruteen?', o: ['High output with D close to μ<sub>max</sub>, and slower-growing contaminants wash out', 'It needs no oxygen', 'It makes a secondary metabolite', 'Batch culture cannot use methanol'], a: 0, ex: 'Continuous culture gives maximum productivity for a cheap, high-volume product and lowers the risk of infection.' },
+  { t: 'mcq', q: 'What makes the broth circulate in a pressure-cycle airlift fermenter?', o: ['Air injected at the base of the riser makes that broth lighter, so it rises', 'A large impeller in the downcomer', 'A pump in the heat exchanger', 'Methanol boiling at the top'], a: 0, ex: 'The denser, degassed broth falls in the downcomer, completing the loop.' },
+  { t: 'mcq', q: 'Why does a very tall fermenter help oxygen transfer?', o: ['High hydrostatic pressure at the base makes more oxygen dissolve', 'Tall vessels are colder', 'Bacteria grow faster at height', 'The air travels more slowly'], a: 0, ex: 'Near the top, pressure falls and CO₂ escapes.' },
+  { t: 'num', q: 'The plant used 2 kg of methanol per kg of dry product. What is Y (g/g)?', a: 0.5, tol: 0.01, unit: 'g/g', ex: 'Y = 1 ÷ 2 = 0.5 g/g.' },
+  { t: 'mcq', q: 'Why was Pruteen production stopped in the late 1980s?', o: ['It could not compete on price with soya-bean meal', 'The bacteria stopped growing', 'Methanol was banned', 'The protein was toxic'], a: 0, ex: 'The process worked technically but was not economic.' }
+],
+final: [
+  { t: 'mcq', q: 'Insulin made by recombinant microbes is an example of which fermentation objective?', o: ['Intracellular component', 'Biomass', 'Transformation of substrate', 'Extracellular metabolite'], a: 0, ex: 'Enzymes, insulin and vaccines are listed as intracellular components.' },
+  { t: 'mcq', q: 'Which part of a fermenter disperses air as fine bubbles?', o: ['Sparger', 'Baffle', 'Cooling jacket', 'Top plate'], a: 0, ex: 'Compressed sterile air enters through the sparger below the impeller.' },
+  { t: 'mcq', q: 'Which fermenter has no mechanical impeller?', o: ['Airlift', 'Stirred tank', 'Stirred drum', 'Stirred bed'], a: 0, ex: 'Airlift fermenters mix by forced convection of air and liquid.' },
+  { t: 'mcq', q: 'Vinegar by <i>Acetobacter</i> is a classic product of…', o: ['Liquid surface fermentation', 'Solid-state fermentation', 'Continuous chemostat', 'Airlift fermentation'], a: 0, ex: 'Like citric acid by <i>A. niger</i>, vinegar is made by surface culture.' },
+  { t: 'mcq', q: 'Wheat bran is a…', o: ['Nutritional carrier substrate', 'Inert carrier substrate', 'Liquid medium', 'Antifoam'], a: 0, ex: 'It gives both physical support and nutrients.' },
+  { t: 'mcq', q: 'Bacteria will NOT grow below a water activity of about…', o: ['0.9', '0.7', '0.5', '0.99'], a: 0, ex: 'Yeasts and fungi grow down to about 0.7.' },
+  { t: 'mcq', q: 'Why is pH normally not controlled during SSF?', o: ['It is set when the substrate is prepared, and many substrates buffer', 'pH has no effect on fungi', 'There is no water', 'Acid would damage the trays'], a: 0, ex: 'Initial adjustment, the substrate’s buffering capacity, and urea with ammonium sulfate keep pH stable.' },
+  { t: 'mcq', q: 'A horizontal drum with air blown through the headspace, rotated to mix the bed, is in…', o: ['Group III', 'Group I', 'Group II', 'Group IV'], a: 0, ex: 'Mixed but not forcefully aerated.' },
+  { t: 'mcq', q: 'In which phase are many useful secondary metabolites made?', o: ['Stationary', 'Lag', 'Log', 'Death'], a: 0, ex: 'Growth slows or stops in stationary phase, when many metabolites of interest appear.' },
+  { t: 'num', q: 'N₀ = 10⁴, N = 10⁷. How many generations? (Use n = 3.3 × log(N/N₀).)', a: 9.9, tol: 0.15, unit: '', ex: 'n = 3.3 × 3 = 9.9, or exactly 3/0.301 = 9.97, about 10.' },
+  { t: 'num', q: 'If g = 30 min, what is μ in h⁻¹?', a: 1.386, tol: 0.02, unit: 'h⁻¹', ex: 'μ = 0.693/g = 0.693/0.5 h = 1.386 h⁻¹.' },
+  { t: 'num', q: 'μ = 0.5 h⁻¹. What is the doubling time?', a: 1.386, tol: 0.02, unit: 'h', ex: 't<sub>d</sub> = 0.693/0.5 = 1.39 h.' },
+  { t: 'mcq', q: 'What does a small K<sub>s</sub> tell you?', o: ['The organism has high affinity for the substrate', 'The organism grows slowly', 'The substrate is toxic', 'Yield is low'], a: 0, ex: 'Cells keep growing near μ<sub>max</sub> until s is very low.' },
+  { t: 'mcq', q: 'Each gram of new biomass costs how much substrate when Y = 0.5?', o: ['2 g', '0.5 g', '1 g', '5 g'], a: 0, ex: '1/Y = 1/0.5 = 2 g of substrate per gram of biomass.' },
+  { t: 'mcq', q: 'Non-growth-linked products are related to…', o: ['biomass concentration and the cells’ physiological state', 'μ only', 'the dilution rate only', 'the lag phase'], a: 0, ex: 'They behave like secondary metabolites.' },
+  { t: 'mcq', q: 'Which mode keeps μ and substrate concentration constant for a long time by raising the feed rate with growth?', o: ['Exponential fed-batch', 'Batch', 'High cell density fed-batch', 'Surface fermentation'], a: 0, ex: 'Feed rate rises in proportion to exponential growth.' },
+  { t: 'num', q: 'μ<sub>max</sub> = 0.7 h⁻¹, K<sub>s</sub> = 0.1 g/L, D = 0.4 h⁻¹. What is s̄?', a: 0.133, tol: 0.003, unit: 'g/L', ex: 's̄ = 0.1 × 0.4/(0.7 − 0.4) = 0.133 g/L.' },
+  { t: 'num', q: 'Continuing: Y = 0.5 and S<sub>R</sub> = 10 g/L. What is x̄?', a: 4.93, tol: 0.05, unit: 'g/L', ex: 'x̄ = 0.5 × (10 − 0.133) = 4.93 g/L.' },
+  { t: 'mcq', q: 'What happens if D is set above D<sub>crit</sub>?', o: ['Washout: x̄ falls to 0 and s̄ rises to S<sub>R</sub>', 'x̄ doubles', 's̄ falls to 0', 'μ rises above μ<sub>max</sub>'], a: 0, ex: 'Cells cannot grow faster than μ<sub>max</sub>.' },
+  TF('μ<sub>max</sub> can be reached in batch culture but not in a chemostat at steady state.', true, 'True. A chemostat runs at μ = D, which must be below μ<sub>max</sub>.'),
+  { t: 'mcq', q: 'Penicillin is made by fed-batch mainly because…', o: ['high glucose causes catabolite repression of penicillin synthesis', 'the fungus cannot grow in batch', 'penicillin is growth-linked', 'continuous culture needs methanol'], a: 0, ex: 'Feeding keeps glucose low enough to avoid repression.' },
+  { t: 'num', q: 'A chemostat holds x̄ = 35 g/L at D = 0.2 h⁻¹. What is its biomass productivity in g/L·h?', a: 7, tol: 0.05, unit: 'g/L·h', ex: 'Productivity = D × x̄ = 0.2 × 35 = 7 g/L·h, the figure reported for the Pruteen plant.' },
+  { t: 'mcq', q: 'Which pairing of product and mode of operation is best?', o: ['Penicillin: fed-batch; single-cell protein: continuous', 'Penicillin: continuous; single-cell protein: fed-batch', 'Both: simple batch', 'Both: surface culture'], a: 0, ex: 'A secondary metabolite needs controlled feeding; a cheap, high-volume biomass product suits continuous culture.' }
+]
+};
+
+/* ================= QUIZ ENGINE ================= */
+function buildQ(q, idx, mode, onAnswer) {
+  const node = el('div', 'q');
+  node.appendChild(el('div', 'qh', `<span class="qn">Q${idx + 1}.</span>${q.q}`));
+  const body = el('div'); node.appendChild(body);
+  const fb = el('div'); node.appendChild(fb);
+  const acts = el('div', 'qactions'); node.appendChild(acts);
+  const api = {};
+  if (q.t === 'mcq') {
+    const perm = q.fixed ? q.o.map((_, i) => i) : shuffle(q.o.map((_, i) => i));
+    let sel = null; const btns = [];
+    perm.forEach((oi, k) => { const b = el('button', 'opt', q.o[oi]); b.onclick = () => { if (api.locked) return; sel = k; btns.forEach(x => x.classList.remove('sel')); b.classList.add('sel'); if (mode === 'exam') onAnswer(null); }; btns.push(b); body.appendChild(b); });
+    api.complete = () => sel !== null;
+    api.grade = () => sel !== null && perm[sel] === q.a;
+    api.mark = () => btns.forEach((b, k) => { b.disabled = true; if (perm[k] === q.a) b.classList.add('right'); else if (k === sel) b.classList.add('wrong'); });
+    api.reset = () => { sel = null; btns.forEach(b => { b.disabled = false; b.className = 'opt'; }); };
+  } else if (q.t === 'num') {
+    const inp = el('input'); inp.type = 'number'; inp.step = 'any'; inp.style.width = '140px'; inp.placeholder = 'Your answer';
+    body.append(inp, el('span', '', ' ' + (q.unit || '')));
+    inp.oninput = () => { if (mode === 'exam') onAnswer(null); };
+    api.complete = () => inp.value.trim() !== '';
+    api.grade = () => Math.abs(parseFloat(inp.value) - q.a) <= (q.tol || 0) + 1e-9;
+    api.mark = () => { inp.disabled = true; };
+    api.reset = () => { inp.disabled = false; inp.value = ''; };
+  } else if (q.t === 'order') {
+    let cur = shuffle(q.items.map((_, i) => i));
+    if (cur.every((v, i) => v === i)) cur = cur.reverse();
+    const ul = el('ul', 'ordlist'); body.appendChild(ul);
+    let touched = false;
+    const draw = () => { ul.innerHTML = ''; cur.forEach((it, k) => { const li = el('li', '', `<span class="ix">${k + 1}</span><span class="tx">${q.items[it]}</span>`); const up = el('button', '', '↑'), dn = el('button', '', '↓'); up.setAttribute('aria-label', 'Move up'); dn.setAttribute('aria-label', 'Move down'); up.disabled = k === 0 || api.locked; dn.disabled = k === cur.length - 1 || api.locked; up.onclick = () => { [cur[k - 1], cur[k]] = [cur[k], cur[k - 1]]; touched = true; draw(); if (mode === 'exam') onAnswer(null); }; dn.onclick = () => { [cur[k + 1], cur[k]] = [cur[k], cur[k + 1]]; touched = true; draw(); if (mode === 'exam') onAnswer(null); }; li.append(up, dn); ul.appendChild(li); }); };
+    draw();
+    body.appendChild(el('div', '', '<span style="font-size:13px;color:var(--muted)">Use ↑ ↓ to arrange the steps, then press Check.</span>'));
+    api.complete = () => touched || mode !== 'exam';
+    api.grade = () => cur.every((v, i) => v === i);
+    api.mark = () => { draw(); $$('li', ul).forEach((li, k) => li.classList.add(cur[k] === k ? 'right' : 'wrong')); };
+    api.reset = () => { cur = shuffle(cur); touched = false; draw(); };
+    api.correctText = () => '<br><b>Correct order:</b> ' + q.items.map((s, i) => `${i + 1}. ${s}`).join(' → ');
+  } else if (q.t === 'match') {
+    const rights = shuffle(q.pairs.map(p => p[1])); const sels = [];
+    q.pairs.forEach(p => { const r = el('div', 'matchrow'); r.appendChild(el('div', 'l', p[0])); const s = el('select'); s.innerHTML = '<option value="">— choose —</option>' + rights.map(x => `<option>${x}</option>`).join(''); s.onchange = () => { if (mode === 'exam') onAnswer(null); }; sels.push(s); r.appendChild(s); body.appendChild(r); });
+    api.complete = () => sels.every(s => s.value);
+    api.grade = () => sels.every((s, i) => s.value === q.pairs[i][1]);
+    api.mark = () => sels.forEach((s, i) => { s.disabled = true; s.classList.add(s.value === q.pairs[i][1] ? 'right' : 'wrong'); });
+    api.reset = () => sels.forEach(s => { s.disabled = false; s.value = ''; s.className = ''; });
+    api.correctText = () => '<br><b>Answer:</b> ' + q.pairs.map(p => `${p[0]} → ${p[1]}`).join('; ');
+  }
+  api.node = node;
+  api.showFb = ok => {
+    let extra = '';
+    if (!ok && q.t === 'num') extra = `<br><b>Answer:</b> ${q.a} ${q.unit || ''}`;
+    if (!ok && api.correctText) extra = api.correctText();
+    fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct.' : '✗ Not quite.'}</b> ${q.ex || ''}${extra}</div>`;
+  };
+  api.clearFb = () => { fb.innerHTML = ''; };
+  if (mode !== 'exam') {
+    const chk = el('button', 'btn small', 'Check'); const again = el('button', 'btn small ghost', 'Try again'); again.hidden = true;
+    chk.onclick = () => {
+      if (!api.complete()) { fb.innerHTML = '<div class="fb neutral">Answer the question first.</div>'; return; }
+      const ok = api.grade(); api.locked = true; api.mark(ok); api.showFb(ok); chk.hidden = true; again.hidden = false; onAnswer(ok);
+    };
+    again.onclick = () => { api.locked = false; api.reset(); api.clearFb(); chk.hidden = false; again.hidden = true; };
+    acts.append(chk, again);
+  }
+  return api;
+}
+function renderQuiz(container) {
+  const id = container.dataset.quiz, mode = container.dataset.mode || 'check';
+  const qs = QZ[id]; container.innerHTML = '';
+  const state = qs.map(() => ({ ans: false, ok: false }));
+  const sum = el('div', 'qsum');
+  const apis = qs.map((q, i) => buildQ(q, i, mode, ok => { if (ok === null) { update(); return; } state[i] = { ans: true, ok }; update(); }));
+  apis.forEach(a => container.appendChild(a.node));
+  container.appendChild(sum);
+  let submitted = false;
+  function update() {
+    if (mode === 'exam') return updExam();
+    const nAns = state.filter(s => s.ans).length, nOk = state.filter(s => s.ok).length;
+    const all = nAns === qs.length;
+    if (all && !store.attempted[id]) { store.attempted[id] = true; save(); renderNav(); }
+    sum.innerHTML = `<span>Answered <b>${nAns}/${qs.length}</b> · correct on latest try <b>${nOk}</b></span>` +
+      (all || store.attempted[id] ? '<span class="chip ok">✓ Checkpoint complete</span>' : '<span class="chip">Answer all questions to complete this checkpoint</span>');
+  }
+  function updExam() {
+    if (submitted) return;
+    const n = apis.filter(a => a.complete()).length;
+    sum.innerHTML = `<span>Answered <b>${n}/${qs.length}</b></span>`;
+    const b = el('button', 'btn', 'Submit answers'); b.onclick = submit; sum.appendChild(b);
+  }
+  function submit() {
+    const n = apis.filter(a => a.complete()).length;
+    if (n < qs.length && !sum.dataset.warned) { sum.dataset.warned = '1'; sum.insertAdjacentHTML('afterbegin', `<span class="chip bad">${qs.length - n} unanswered: press Submit again to submit anyway</span>`); return; }
+    submitted = true;
+    let score = 0;
+    apis.forEach(a => { const ok = a.complete() && a.grade(); if (ok) score++; a.locked = true; a.mark(ok); a.showFb(ok); a.node.dataset.ok = ok ? '1' : '0'; });
+    const pct = Math.round(score / qs.length * 100);
+    store.attempted[id] = true; store.best = Math.max(store.best || 0, pct); save(); renderNav();
+    const col = pct >= 80 ? 'var(--ok-soft)' : pct >= 50 ? 'var(--warn-soft)' : 'var(--bad-soft)';
+    const msg = pct >= 80 ? 'Excellent. You have a strong grasp of fermentation.' : pct >= 50 ? 'Good effort. Review the explanations for the questions you missed.' : 'Revisit the chapters linked to the questions you missed, then retake.';
+    const banner = el('div', 'scorebanner', `Score: ${score}/${qs.length} (${pct}%)<div style="font-size:15px;font-weight:500;margin-top:4px">${msg} Best so far: ${store.best}%</div><a class="btn" target="_blank" rel="noopener" href="https://forms.gle/EgHQEax5E97hxmTH9" style="display:inline-block;margin-top:10px;text-decoration:none">📝 Give feedback on this tool</a>`);
+    banner.style.background = col;
+    container.insertBefore(banner, container.firstChild);
+    sum.innerHTML = '';
+    const tog = el('button', 'btn ghost', 'Show only my mistakes'); let only = false;
+    tog.onclick = () => { only = !only; tog.textContent = only ? 'Show all questions' : 'Show only my mistakes'; apis.forEach(a => a.node.hidden = only && a.node.dataset.ok === '1'); };
+    const re = el('button', 'btn', 'Retake (shuffled)'); re.onclick = () => { renderQuiz(container); container.scrollIntoView({ behavior: 'smooth' }); };
+    sum.append(el('span', '', `<b>${score}/${qs.length}</b> correct`), tog, re);
+    banner.scrollIntoView({ behavior: 'smooth' });
+  }
+  update();
+}
+$$('.quiz').forEach(renderQuiz);
+
+/* ================= generic sorter ================= */
+function sorter(pre, items, cats, why) {
+  let cur = null, streak = 0, done = 0, right = 0, deck = [];
+  const next = () => { if (!deck.length) deck = shuffle(items); cur = deck.pop(); $('#' + pre + 'Item').innerHTML = cur[0]; $('#' + pre + 'Fb').innerHTML = ''; $$('#' + pre + 'Opts button').forEach(b => b.disabled = false); };
+  $('#' + pre + 'Opts').innerHTML = cats.map((c, i) => `<button class="btn ghost" data-i="${i}">${c}</button>`).join('');
+  $$('#' + pre + 'Opts button').forEach(b => b.onclick = () => {
+    const ok = +b.dataset.i === cur[1]; done++; if (ok) { right++; streak++; } else streak = 0;
+    $$('#' + pre + 'Opts button').forEach(x => x.disabled = true);
+    $('#' + pre + 'Fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct.' : '✗ Not quite.'}</b> ${cur[0]}: <b>${cats[cur[1]]}</b>. ${why(cur)}</div>`;
+    $('#' + pre + 'Score').innerHTML = `<span class="chip">${right}/${done} correct</span><span class="chip ${streak >= 10 ? 'ok' : ''}">Streak: ${streak}${streak >= 10 ? ' 🎉' : ''}</span>`;
+    setTimeout(next, ok ? 1400 : 2600);
+  });
+  next();
+}
+
+/* ================= CH1 ================= */
+(function () {
+  const S = [
+    ['Culture preparation', 'vegetative / log phase', 'A pure culture of the chosen microbe is grown into a healthy, <b>vegetative (log-phase)</b> inoculum with the metabolic capacity to form the product.'],
+    ['Media preparation', 'for growth and product', 'The medium is made up to support both <b>growth of biomass</b> and <b>production of the final metabolite</b>.'],
+    ['Sterilisation', 'media + equipment', 'The <b>medium and all associated equipment</b>, including the fermenter, are sterilised so that only the chosen organism grows.'],
+    ['Inoculation', 'pure culture, right dose', 'The prepared pure culture is added to the sterile medium at an <b>appropriate concentration</b>.'],
+    ['Production', 'controlled conditions', 'The culture is held under <b>suitable controlled conditions</b> (temperature, pH, aeration) for a defined time while product forms.'],
+    ['Downstream processing', 'recover, purify, pack', '<b>Recovery, purification and packaging</b> of the product, and <b>treatment and disposal of effluents</b>.']
+  ];
+  const fl = $('#flow');
+  fl.innerHTML = S.map((s, i) => `${i ? '<span class="arr">→</span>' : ''}<div class="step" data-i="${i}" tabindex="0" role="button">${i + 1}. ${s[0]}<small>${s[1]}</small></div>`).join('');
+  $$('.step', fl).forEach(d => { const go = () => { $$('.step', fl).forEach(x => x.classList.remove('on')); d.classList.add('on'); const s = S[+d.dataset.i]; $('#flowInfo').innerHTML = `<b class="t">${s[0]}</b>${s[2]}`; }; d.onclick = go; d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  const cats = ['Biomass', 'Extracellular metabolite', 'Intracellular component', 'Transformation of substrate'];
+  const items = [['Baker’s yeast', 0], ['Single-cell protein (SCP)', 0], ['<i>Lactobacillus</i> (probiotic cells)', 0], ['Citric acid', 1], ['Ethanol', 1], ['Glutamic acid', 1], ['Vitamins', 1], ['Penicillin', 1], ['Enzymes', 2], ['Insulin', 2], ['Vaccine', 2], ['Bread', 3], ['Wine', 3], ['Cheese', 3], ['Curd', 3]];
+  const why = c => ['The cells themselves are the product.', 'The product is released from the cells into the medium.', 'The product stays inside the cells, which must be broken open.', 'Microbes change the raw material into a food product.'][c[1]];
+  sorter('srt', items, cats, why);
+})();
+
+/* ================= CH2 fermenter ================= */
+(function () {
+  const PARTS = {
+    STR: {
+      stirrer: ['Stirrer motor and shaft', 'Turns the impellers. The shaft enters through a sealed top plate to keep the vessel aseptic.'],
+      top: ['Top plate', 'Seals the vessel. Ports for inoculation, antifoam, acid/base and probes pass through it.'],
+      inoc: ['Inoculation pipe', 'Sterile route for adding the inoculum to the medium.'],
+      antifoam: ['Antifoam line', 'Adds antifoam agent when aeration and agitation cause foaming.'],
+      acid: ['Acid / base line', 'Adds acid or base to keep the pH at its set point.'],
+      medium: ['Culture medium', 'The broth in which the cells grow and make product.'],
+      baffle: ['Baffles', 'Vertical strips on the wall. They stop the broth swirling as one mass (vortex) and improve mixing.'],
+      impeller: ['Impeller', 'Blades on the shaft, about 1/3 of the vessel diameter. They mix the broth, break up air bubbles and suspend solids.'],
+      sparger: ['Sparger (compressed air inlet)', 'Sterile compressed air enters at the bottom and is released as fine bubbles under the impeller.'],
+      o2: ['Oxygen sensor', 'Measures dissolved oxygen so aeration and stirrer speed can be adjusted.'],
+      ph: ['pH probe', 'Measures pH; the controller adds acid or base.'],
+      temp: ['Temperature probe', 'Measures temperature; the controller adjusts cooling water in the jacket.'],
+      jacket: ['Cooling jacket', 'Water circulates around the vessel to remove the heat produced by metabolism and stirring.'],
+      sampling: ['Sampling point', 'Lets samples be taken aseptically during the run.'],
+      harvest: ['Harvesting pipe', 'Drains the broth at the end of the run for downstream processing.']
+    },
+    AL: {
+      gasout: ['Gas outlet', 'Spent air and CO₂ leave through the top.'],
+      medium: ['Culture medium', 'The broth in which the cells grow.'],
+      draft: ['Draft tube', 'A hollow tube in the centre. It separates the rising stream from the falling stream, so the medium circulates.'],
+      riser: ['Riser (inside the draft tube)', 'Aerated medium is lighter, so it rises up the draft tube.'],
+      down: ['Downcomer (outside the draft tube)', 'Medium that has lost its bubbles at the top is denser and flows back down outside the tube.'],
+      sparger: ['Gas inlet with perforated disc', 'Air enters at the bottom through a perforated disc, spreading it evenly. This is the only driving force: no impellers.'],
+      jacket: ['Cooling jacket', 'Removes heat by circulating cooling water.']
+    }
+  };
+  let mode = 'STR', quizK = null;
+  function draw() {
+    const L = $('#fmLab').checked, P = PARTS[mode];
+    const g = (k, inner) => `<g class="clickable${quizK === k ? ' hl' : ''}" data-k="${k}">${inner}</g>`;
+    const lab = (x, y, s, a = 'start') => L ? txt(x, y, s, `font-size="14" fill="#1d2330" font-weight="600" text-anchor="${a}"`) : '';
+    let s = `<defs><pattern id="jk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e6d7b3"/><path d="M0,8 L8,0" stroke="#c8b27f" stroke-width="1.5"/></pattern><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#4a55c9"/></marker></defs>`;
+    s += g('jacket', `<rect x="140" y="170" width="240" height="250" rx="24" fill="url(#jk)" stroke="#b49a63"/>`);
+    s += `<rect x="155" y="100" width="210" height="305" rx="36" fill="#f3f6f8" stroke="#8a96a3" stroke-width="2.5"/>`;
+    s += g('medium', `<path d="M157,185 H363 V370 Q363,403 330,403 H190 Q157,403 157,370 Z" fill="#f6cf74"/>`);
+    if (mode === 'STR') {
+      s += g('top', `<path d="M155,140 Q155,100 200,100 H320 Q365,100 365,140 Z" fill="#c9ced4" stroke="#8a96a3" stroke-width="2"/>`);
+      s += g('inoc', `<path d="M185,112 V70 H160" fill="none" stroke="#d0731f" stroke-width="7"/>`);
+      s += g('antifoam', `<path d="M215,104 V50 H195" fill="none" stroke="#c0392b" stroke-width="7"/>`);
+      s += g('acid', `<path d="M320,104 V50 H340" fill="none" stroke="#3cbf9f" stroke-width="7"/>`);
+      s += g('stirrer', `<rect x="248" y="22" width="24" height="36" rx="4" fill="#8a4b2a"/><rect x="243" y="58" width="34" height="28" rx="4" fill="#333"/><line x1="260" y1="86" x2="260" y2="350" stroke="#333" stroke-width="5"/>`);
+      s += g('baffle', `<rect x="168" y="200" width="16" height="170" rx="4" fill="#cdb6ea" stroke="#9b7cc7"/><rect x="336" y="200" width="16" height="170" rx="4" fill="#cdb6ea" stroke="#9b7cc7"/>`);
+      s += g('impeller', `<path d="M260,330 L230,318 L205,330 L230,342 Z M260,330 L290,318 L315,330 L290,342 Z" fill="#2c7a4b" stroke="#164a2c" stroke-width="1.5"/><path d="M260,260 L235,250 L215,260 L235,270 Z M260,260 L285,250 L305,260 L285,270 Z" fill="#2c7a4b" stroke="#164a2c" stroke-width="1.5"/>`);
+      s += g('sparger', `<path d="M40,388 H240 V378" fill="none" stroke="#4a55c9" stroke-width="5"/><line x1="232" y1="376" x2="288" y2="376" stroke="#222" stroke-width="5"/><g stroke="#fff" stroke-width="2" stroke-dasharray="2 3"><line x1="245" y1="372" x2="238" y2="352"/><line x1="260" y1="372" x2="260" y2="350"/><line x1="275" y1="372" x2="282" y2="352"/></g>`);
+      s += g('o2', `<rect x="196" y="226" width="36" height="10" rx="5" fill="#222"/>`);
+      s += g('ph', `<rect x="290" y="216" width="36" height="10" rx="5" fill="#222"/>`);
+      s += g('temp', `<rect x="290" y="236" width="36" height="10" rx="5" fill="#222"/>`);
+      s += g('sampling', `<path d="M140,300 H110 V320" fill="none" stroke="#8e1b6b" stroke-width="7"/>`);
+      s += g('harvest', `<path d="M260,404 V440" fill="none" stroke="#7aa9d6" stroke-width="7"/>`);
+      s += lab(150, 64, 'Inoculation', 'end') + lab(190, 44, 'Antifoam', 'end') + lab(346, 44, 'Acid/base') + lab(280, 26, 'Motor') +
+        lab(372, 120, 'Top plate') + lab(150, 196, 'Baffle', 'end') + lab(372, 200, 'Medium') + lab(332, 214, 'pH') + lab(332, 250, 'Temp') + lab(190, 220, 'O₂ sensor', 'end') +
+        lab(322, 334, 'Impeller') + lab(36, 380, 'Air in (sparger)') + lab(105, 296, 'Sampling', 'end') + lab(272, 436, 'Harvest') + lab(392, 300, 'Cooling') + lab(392, 316, 'jacket');
+    } else {
+      s += `<path d="M155,140 Q155,100 200,100 H320 Q365,100 365,140 Z" fill="#c9ced4" stroke="#8a96a3" stroke-width="2"/>`;
+      s += g('gasout', `<path d="M260,100 V50" fill="none" stroke="#7a8794" stroke-width="8"/><path d="M252,62 L260,46 L268,62" fill="none" stroke="#7a8794" stroke-width="3"/>`);
+      s += g('down', `<rect x="160" y="190" width="58" height="180" fill="rgba(74,85,201,.10)"/><rect x="302" y="190" width="58" height="180" fill="rgba(74,85,201,.10)"/><path d="M189,210 V350 M331,210 V350" stroke="#4a55c9" stroke-width="3" marker-end="url(#am)"/>`);
+      s += g('riser', `<rect x="232" y="200" width="56" height="160" fill="rgba(255,255,255,.35)"/><path d="M260,350 V212" stroke="#4a55c9" stroke-width="3" marker-end="url(#am)"/><g fill="#fff"><circle cx="248" cy="330" r="4"/><circle cx="272" cy="300" r="3"/><circle cx="252" cy="270" r="4"/><circle cx="270" cy="240" r="3"/></g>`);
+      s += g('draft', `<rect x="222" y="200" width="10" height="160" fill="#7a8794"/><rect x="288" y="200" width="10" height="160" fill="#7a8794"/>`);
+      s += g('sparger', `<path d="M40,392 H260 V382" fill="none" stroke="#4a55c9" stroke-width="5"/><line x1="234" y1="378" x2="286" y2="378" stroke="#222" stroke-width="5"/>`);
+      s += lab(276, 60, 'Gas out') + lab(372, 200, 'Medium') + lab(150, 186, 'Downcomer', 'end') + lab(306, 196, 'Draft tube') + lab(240, 196, 'Riser', 'end') + lab(36, 384, 'Air in (perforated disc)') + lab(392, 300, 'Cooling') + lab(392, 316, 'jacket');
+    }
+    $('#fmSvg').innerHTML = svgWrap(520, 460, s);
+    $$('#fmSvg [data-k]').forEach(n => n.onclick = () => { const [t, d] = P[n.dataset.k]; $('#fmInfo').innerHTML = `<b class="t">${t}</b>${d}`; });
+  }
+  function newQ() {
+    const P = PARTS[mode], keys = Object.keys(P);
+    let k; do { k = pick(keys); } while (k === quizK && keys.length > 1);
+    quizK = k;
+    $('#fmQ').innerHTML = '<option value="">— which part is flashing? —</option>' + shuffle(keys).map(x => `<option value="${x}">${P[x][0]}</option>`).join('');
+    $('#fmQfb').innerHTML = ''; draw();
+  }
+  $('#fmQc').onclick = () => { const v = $('#fmQ').value; if (!v) { $('#fmQfb').innerHTML = '<div class="fb neutral">Choose an answer first.</div>'; return; } const ok = v === quizK; $('#fmQfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '<b>✓ Correct.</b>' : `<b>✗ Not quite.</b> It is the ${PARTS[mode][quizK][0].toLowerCase()}.`} ${PARTS[mode][quizK][1]}</div>`; };
+  $('#fmQn').onclick = newQ;
+  const setMode = m => { mode = m; $('#fmSTR').className = 'btn small' + (m === 'STR' ? '' : ' ghost'); $('#fmAL').className = 'btn small' + (m === 'AL' ? '' : ' ghost'); $('#fmInfo').textContent = 'Click a part of the fermenter.'; newQ(); };
+  $('#fmSTR').onclick = () => setMode('STR'); $('#fmAL').onclick = () => setMode('AL'); $('#fmLab').onchange = draw;
+  setMode('STR');
+})();
+
+/* ================= CH3 ================= */
+(function () {
+  sorter('car', [['Wheat bran', 0], ['Soybean meal', 0], ['Rice straw', 0], ['Sugarcane bagasse', 0], ['Sawdust', 0], ['Polyurethane foam', 1], ['Macroporous resin', 1], ['Perlite', 1], ['Vermiculite', 1]],
+    ['Nutritional carrier', 'Inert carrier'], c => c[1] === 0 ? 'It gives physical support and is also a source of C, N and growth factors.' : 'It is porous and hard to decompose, so it only supports growth; nutrients come from liquid held in its pores.');
+  const T = ['Submerged', 'Liquid surface', 'Solid-state'];
+  const SC = [
+    ['<i>Aspergillus niger</i> grows as a thick mat on shallow trays of sugar solution in a humidified chamber.', 1, 'A mycelial mat at the air–liquid interface on trays is surface fermentation.'],
+    ['A fungus grows on moistened wheat bran with no free liquid, in trays with humid air blown around them.', 2, 'Growth on a moist solid with no free water is SSF.'],
+    ['Bacteria are suspended throughout a 10,000 L stirred, aerated tank with pH and temperature control.', 0, 'Cells freely suspended in an agitated liquid: submerged fermentation.'],
+    ['Acetic acid bacteria form a film on the surface of a still alcoholic liquid to make vinegar.', 1, 'Vinegar by <i>Acetobacter</i> is a classic surface fermentation.'],
+    ['Nutrient solution is soaked into polyurethane foam cubes on which a fungus grows.', 2, 'An inert carrier holding liquid in its pores: SSF.'],
+    ['A process needs the lowest labour cost, least floor space and easiest aseptic control at industrial scale.', 0, 'These are the listed advantages of submerged fermentation.']
+  ];
+  $('#scnBox').innerHTML = SC.map((s, i) => `<div class="part"><div class="pq">${i + 1}. ${s[0]}</div><div class="row">${T.map((t, j) => `<button class="btn small ghost" data-s="${i}" data-j="${j}">${t}</button>`).join('')}</div><div id="scf${i}"></div></div>`).join('');
+  $$('#scnBox [data-s]').forEach(b => b.onclick = () => { const i = +b.dataset.s, s = SC[i], ok = +b.dataset.j === s[1]; $('#scf' + i).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct.' : '✗ Not quite: ' + T[s[1]] + '.'}</b> ${s[2]}</div>`; });
+})();
+
+/* ================= CH4 ================= */
+(function () {
+  function aw() {
+    const v = +$('#aw').value; $('#awV').textContent = v.toFixed(2);
+    const X = a => 40 + (a - 0.6) / 0.4 * 520;
+    const bact = v >= 0.9, fun = v >= 0.7;
+    let s = `<rect x="40" y="40" width="520" height="18" rx="9" fill="#e9edf2"/><rect x="${X(0.6)}" y="40" width="${X(0.7) - X(0.6)}" height="18" rx="9" fill="#f2c4bf"/><rect x="${X(0.7)}" y="40" width="${X(0.9) - X(0.7)}" height="18" fill="#f6d9a0"/><rect x="${X(0.9)}" y="40" width="${X(1) - X(0.9)}" height="18" rx="9" fill="#bfe3cb"/>`;
+    [0.6, 0.7, 0.8, 0.9, 1.0].forEach(a => s += txt(X(a), 78, a.toFixed(1), 'font-size="14" text-anchor="middle" fill="#5b6475"'));
+    s += `<path d="M${X(v)},30 l-8,-14 h16 z" fill="#1d2330"/>` + txt(X(v), 12, 'your substrate', `font-size="13" text-anchor="${v > 0.92 ? 'end' : v < 0.66 ? 'start' : 'middle'}" fill="#1d2330" font-weight="700"`);
+    const row = (y, name, ok, shape) => { let r = txt(40, y + 6, name, 'font-size="15" font-weight="700" fill="#1d2330"'); for (let i = 0; i < 7; i++) { const x = 220 + i * 36; r += ok ? shape(x, y) : `<g opacity=".25">${shape(x, y)}</g>`; } r += txt(560, y + 6, ok ? 'grows' : 'no growth', `font-size="15" text-anchor="end" font-weight="700" fill="${ok ? C.bio : C.acc}"`); return r; };
+    s += row(120, 'Bacteria', bact, (x, y) => `<rect x="${x - 9}" y="${y - 5}" width="18" height="10" rx="5" fill="${C.pro}"/>`);
+    s += row(165, 'Yeasts', fun, (x, y) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="7" fill="${C.sub}"/>`);
+    s += row(210, 'Fungi', fun, (x, y) => `<path d="M${x - 14},${y + 6} q7,-14 14,0 t14,0" fill="none" stroke="${C.bio}" stroke-width="3.5"/>`);
+    $('#awSvg').innerHTML = svgWrap(600, 235, s);
+    $('#awInfo').innerHTML = v >= 0.9 ? `<b class="t">a<sub>w</sub> = ${v.toFixed(2)}: bacteria, yeasts and fungi can all grow.</b>Too much free water also makes particles clump, which hinders aeration in SSF.`
+      : v >= 0.7 ? `<b class="t">a<sub>w</sub> = ${v.toFixed(2)}: only yeasts and fungi grow.</b>Below 0.9, bacteria cannot grow. This is why fungi suit SSF so well, and why low a<sub>w</sub> helps keep bacterial contaminants out.`
+      : `<b class="t">a<sub>w</sub> = ${v.toFixed(2)}: too dry for growth.</b>Even yeasts and fungi need a<sub>w</sub> of about 0.7. Spray water or blow humidified air to raise it.`;
+  }
+  $('#aw').oninput = aw; aw();
+  function ps() {
+    const v = +$('#ps').value;
+    $('#psV').textContent = v < 25 ? 'very fine' : v < 45 ? 'small' : v < 65 ? 'medium' : v < 80 ? 'large' : 'very large';
+    const r = 5 + v * 0.22, gap = 0.5 + v * 0.07; let s = '';
+    for (let y = r + 4; y < 200 - r; y += 2 * r + gap) for (let x = r + 4 + ((Math.round(y) % 2) ? r * 0.5 : 0); x < 300 - r; x += 2 * r + gap) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#c9a66b" stroke="#8a6b3a"/>`;
+    $('#psSvg').innerHTML = svgWrap(300, 200, `<rect width="300" height="200" fill="#fff"/>${s}`);
+    const A = 95 - v * 0.85, B = 10 + v * 0.85;
+    $('#psA').style.width = A + '%'; $('#psA').style.background = C.bio;
+    $('#psB').style.width = B + '%'; $('#psB').style.background = C.pro;
+    $('#psInfo').innerHTML = v < 25 ? '<b class="t">Too fine.</b>Lots of surface, but the particles pack tightly and close the voids, so air cannot reach the microbes and CO₂ builds up.'
+      : v > 75 ? '<b class="t">Too coarse.</b>Air moves freely, but there is little surface per gram, so nutrients are used poorly.'
+      : '<b class="t">A good balance.</b>Small enough for a large surface-to-volume ratio, large enough to leave gaps for air.';
+  }
+  $('#ps').oninput = ps; ps();
+})();
+
+/* ================= CH5 ================= */
+(function () {
+  const G = {
+    I: ['Group I: tray bioreactors', 'Not mixed (or mixed by hand now and then); no forced aeration. Trays stacked with gaps in a chamber; conditioned air circulates around them. Trays of wood, bamboo, metal or plastic, open on top with perforated bottoms. Micro-perforated plastic bags also belong here.'],
+    II: ['Group II: packed-bed bioreactors', 'Not mixed; forcefully aerated. A vertical column with a perforated base plate holding the bed. Air is blown up through the plate and the bed.'],
+    III: ['Group III: agitated drums', 'Mixed; air blown through the headspace, not forced through the bed. A horizontal drum partly filled with substrate. In a rotating drum the whole drum turns; in a stirred drum paddles or scrapers turn on a central shaft.'],
+    IV: ['Group IV: mixed and forcefully aerated', '<b>Stirred bed</b>: a bed on a perforated plate, air forced up through it, agitator from the top. <b>Rocking drum</b>: three concentric cylinders; air from the centre passes through the bed between the two perforated ones. <b>Air–solid fluidised bed</b>: air fast enough to make the bed behave like a fluid.']
+  };
+  const pic = {
+    I: () => { let s = '<rect x="60" y="20" width="200" height="180" rx="10" fill="none" stroke="#8a96a3" stroke-width="3"/>'; for (let i = 0; i < 4; i++) s += `<rect x="80" y="${40 + i * 40}" width="160" height="14" fill="#c9a66b" stroke="#8a6b3a"/>`; s += `<path d="M30,60 C70,60 70,90 100,90" fill="none" stroke="${C.pro}" stroke-width="3" stroke-dasharray="5 5"/>` + txt(160, 222, 'Trays, air circulates around them', 'font-size="14" text-anchor="middle"'); return s; },
+    II: () => `<rect x="120" y="20" width="80" height="170" fill="none" stroke="#8a96a3" stroke-width="3"/><rect x="123" y="60" width="74" height="120" fill="#c9a66b"/><line x1="118" y1="182" x2="202" y2="182" stroke="#222" stroke-width="4" stroke-dasharray="6 3"/><path d="M160,212 V188" stroke="${C.pro}" stroke-width="4"/><path d="M160,170 V70 M140,170 V80 M180,170 V80" stroke="${C.pro}" stroke-width="2" stroke-dasharray="4 6"/>` + txt(160, 225, 'Air forced up through the bed', 'font-size="14" text-anchor="middle"'),
+    III: () => `<ellipse cx="160" cy="110" rx="120" ry="70" fill="none" stroke="#8a96a3" stroke-width="3"/><path d="M45,130 Q160,215 275,130 Q160,160 45,130" fill="#c9a66b"/><path d="M30,80 H290" stroke="${C.pro}" stroke-width="3" stroke-dasharray="6 5"/><path d="M200,40 A70,40 0 0 1 250,70" fill="none" stroke="#222" stroke-width="3"/><path d="M244,60 l8,12 l-14,0z" fill="#222"/>` + txt(160, 225, 'Drum turns; air through the headspace', 'font-size="14" text-anchor="middle"'),
+    IV: () => `<rect x="100" y="20" width="120" height="170" fill="none" stroke="#8a96a3" stroke-width="3"/><rect x="103" y="80" width="114" height="100" fill="#c9a66b"/><line x1="98" y1="182" x2="222" y2="182" stroke="#222" stroke-width="4" stroke-dasharray="6 3"/><line x1="160" y1="10" x2="160" y2="160" stroke="#222" stroke-width="4"/><path d="M160,150 h-30 M160,120 h30" stroke="#222" stroke-width="5"/><path d="M130,212 V188 M190,212 V188" stroke="${C.pro}" stroke-width="4"/>` + txt(160, 225, 'Stirred and forcefully aerated', 'font-size="14" text-anchor="middle"')
+  };
+  const cell = k => `<div class="gcell" data-k="${k}" tabindex="0" role="button"><b>Group ${k}</b><small>${G[k][0].split(': ')[1]}</small></div>`;
+  $('#g22').innerHTML = `<div></div><div class="ax">Not mixed</div><div class="ax">Mixed</div><div class="ax">No forced<br>aeration</div>${cell('I')}${cell('III')}<div class="ax">Forced<br>aeration</div>${cell('II')}${cell('IV')}`;
+  const sel = k => { $$('#g22 .gcell').forEach(c => c.classList.toggle('on', c.dataset.k === k)); $('#g22Svg').innerHTML = svgWrap(320, 235, pic[k]()); $('#g22Info').innerHTML = `<b class="t">${G[k][0]}</b>${G[k][1]}`; };
+  $$('#g22 .gcell').forEach(c => { c.onclick = () => sel(c.dataset.k); c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(c.dataset.k); } }; });
+  sel('I');
+})();
+
+/* ================= chart helper ================= */
+function chart(o) {
+  const small = window.innerWidth < 600;
+  const W = small ? 380 : (o.W || 600), H = small ? 290 : (o.H || 300), m = { l: 52, r: o.rAxis ? 52 : 16, t: 28, b: 42 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = v => m.l + (v - o.x0) / (o.x1 - o.x0) * iw, Y = v => m.t + ih - (v - o.y0) / (o.y1 - o.y0) * ih;
+  let s = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+  (o.bands || []).forEach(b => { if (b.b - b.a <= 0) return; const a = X(Math.max(o.x0, b.a)), e = X(Math.min(o.x1, b.b)); s += `<rect x="${a}" y="${m.t}" width="${Math.max(0, e - a)}" height="${ih}" fill="${b.c}" opacity=".13"/>`; if (e - a > 46) s += txt((a + e) / 2, m.t + 16, b.t, `font-size="13" text-anchor="middle" font-weight="700" fill="${b.c}"`); });
+  const tk = (lo, hi, n) => { const raw = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(raw)), mm = raw / p, st = (mm < 1.5 ? 1 : mm < 3 ? 2 : mm < 7 ? 5 : 10) * p, out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) out.push(+v.toFixed(6)); return out; };
+  tk(o.y0, o.y1, 5).forEach(v => s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eceae4"/>` + txt(m.l - 6, Y(v) + 4, +v.toPrecision(3), 'font-size="13" text-anchor="end" fill="#5b6475"'));
+  tk(o.x0, o.x1, small ? 4 : 6).forEach(v => s += txt(X(v), m.t + ih + 18, +v.toPrecision(3), 'font-size="13" text-anchor="middle" fill="#5b6475"'));
+  if (o.rAxis) tk(0, o.rAxis.max, 5).forEach(v => s += txt(m.l + iw + 6, m.t + ih - v / o.rAxis.max * ih + 4, +v.toPrecision(3), `font-size="13" fill="${o.rAxis.c}"`));
+  s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="#8a96a3"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t + ih}" stroke="#8a96a3"/>`;
+  s += txt(m.l + iw, H - 6, o.xl, 'font-size="13" text-anchor="end" fill="#1d2330" font-weight="600"') + txt(m.l - 44, 16, o.yl, 'font-size="13" fill="#1d2330" font-weight="600"');
+  (o.hl || []).forEach(h => s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(h.v)}" y2="${Y(h.v)}" stroke="${h.c}" stroke-dasharray="6 5" stroke-width="1.5"/>` + (h.t ? txt(m.l + iw - 4, Y(h.v) - 6, h.t, `font-size="13" text-anchor="end" fill="${h.c}" font-weight="700"`) : ''));
+  s += `<clipPath id="cl${o.id}"><rect x="${m.l}" y="${m.t - 2}" width="${iw}" height="${ih + 4}"/></clipPath><g clip-path="url(#cl${o.id})">`;
+  o.series.forEach(se => { const YY = se.r ? (v => m.t + ih - v / o.rAxis.max * ih) : Y; const pts = se.pts.filter(p => isFinite(p[1])); if (pts.length < 2) return; s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + YY(p[1]).toFixed(1)).join('')}" fill="none" stroke="${se.c}" stroke-width="${se.w || 3}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ''} stroke-linejoin="round"/>`; });
+  s += '</g>';
+  (o.vl || []).forEach(v => { if (v.x < o.x0 || v.x > o.x1) return; s += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${m.t + ih}" stroke="${v.c}" stroke-width="2" ${v.dash ? 'stroke-dasharray="5 4"' : ''}/>` + (v.t ? txt(X(v.x) + (X(v.x) > m.l + iw * .75 ? -6 : 6), m.t + 34 + (v.dy || 0), v.t, `font-size="13" font-weight="700" fill="${v.c}" text-anchor="${X(v.x) > m.l + iw * .75 ? 'end' : 'start'}"`) : ''); });
+  (o.dots || []).forEach(d => s += `<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="6" fill="${d.c}" stroke="#fff" stroke-width="2"/>`);
+  return svgWrap(W, H, s);
+}
+
+/* ================= tank helper ================= */
+const RNG = (() => { let sd = 11; return () => (sd = sd * 16807 % 2147483647) / 2147483647; })();
+const CELLS = Array.from({ length: 140 }, () => [RNG(), RNG(), RNG()]);
+const SUGS = Array.from({ length: 120 }, () => [RNG(), RNG()]);
+function tank(nCell, nSug, cont, flowOn) {
+  const x0 = 70, y0 = 30, w = 160, h = 200;
+  let s = `<rect width="300" height="260" fill="#fff"/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="22" fill="#f3f6f8" stroke="#8a96a3" stroke-width="2.5"/>`;
+  s += `<path d="M${x0 + 2},${y0 + 40} H${x0 + w - 2} V${y0 + h - 22} Q${x0 + w - 2},${y0 + h - 2} ${x0 + w - 22},${y0 + h - 2} H${x0 + 22} Q${x0 + 2},${y0 + h - 2} ${x0 + 2},${y0 + h - 22} Z" fill="${C.broth}"/>`;
+  for (let i = 0; i < Math.min(nSug, SUGS.length); i++) { const [a, b] = SUGS[i]; const x = x0 + 12 + a * (w - 24), y = y0 + 52 + b * (h - 70); s += `<path d="M${x},${y - 4} l4,3 l-1.5,4.5 h-5 l-1.5,-4.5z" fill="${C.sub}"/>`; }
+  for (let i = 0; i < Math.min(nCell, CELLS.length); i++) { const [a, b, r] = CELLS[i]; const x = x0 + 14 + a * (w - 28), y = y0 + 54 + b * (h - 74); s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="3.5" transform="rotate(${(r * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${C.bio}" stroke="#0b5a3a" stroke-width=".8"/>`; }
+  if (cont) {
+    s += `<path d="M20,20 H${x0 + 40} V${y0 + 36}" fill="none" stroke="${C.sub}" stroke-width="5" ${flowOn ? 'stroke-dasharray="7 6"' : ''}/>` + txt(18, 14, 'Feed in', 'font-size="13" font-weight="700" fill="#1d2330"');
+    s += `<path d="M${x0 + w},${y0 + 46} H${x0 + w + 46} V${y0 + 120}" fill="none" stroke="${C.bio}" stroke-width="5" ${flowOn ? 'stroke-dasharray="7 6"' : ''}/>` + txt(296, y0 + 144, 'Culture out', 'font-size="13" font-weight="700" fill="#1d2330" text-anchor="end"');
+  }
+  return svgWrap(300, 260, s);
+}
+
+/* ================= CH6 batch simulator ================= */
+(function () {
+  const p = { SR: 20, X0: 0.1, mu: 0.5, Y: 0.4 }, Ks = 0.2, lag = 1.5;
+  let res = null, tf = 0, playing = false, raf = 0;
+  const ids = { SR: 'bsSR', X0: 'bsX0', mu: 'bsMu', Y: 'bsY' };
+  function sim() {
+    const dt = 0.01, out = []; let x = p.X0, s = p.SR, t = 0, tDep = null;
+    const tMaxEst = lag + Math.log((p.X0 + p.Y * p.SR) / p.X0) / p.mu;
+    const tEnd = Math.ceil((tMaxEst + 6) / 2) * 2;
+    while (t <= tEnd + 1e-9) {
+      const fl = t ** 4 / (lag ** 4 + t ** 4), mu = fl * p.mu * s / (Ks + s);
+      if (tDep === null && t > lag && mu < 0.05 * p.mu) tDep = t;
+      const kd = tDep !== null && t > tDep + 3 ? 0.04 : 0;
+      if (Math.round(t / dt) % 5 === 0) out.push({ t, x, s, mu });
+      const cons = Math.min(s, mu * x / p.Y * dt);
+      x += cons * p.Y - kd * x * dt; s -= cons; t += dt;
+    }
+    const tA = (out.find(r => r.mu >= 0.8 * p.mu * p.SR / (Ks + p.SR)) || { t: lag }).t;
+    return { out, tEnd, tDep: tDep ?? tEnd, tA };
+  }
+  function draw() {
+    const r = res, tt = tf * r.tEnd, row = r.out[Math.min(r.out.length - 1, Math.round(tf * (r.out.length - 1)))];
+    const xm = p.X0 + p.Y * p.SR, ym = Math.max(p.SR, xm) * 1.08;
+    const bands = [{ a: 0, b: r.tA, t: 'Lag', c: C.sub }, { a: r.tA, b: r.tDep, t: 'Log', c: C.bio }, { a: r.tDep, b: r.tDep + 3, t: 'Stationary', c: C.mute }, { a: r.tDep + 3, b: r.tEnd, t: 'Death', c: C.acc }];
+    $('#bsSvg').innerHTML = chart({ id: 'bs', x0: 0, x1: r.tEnd, y0: 0, y1: ym, xl: 'Time (h)', yl: 'g/L', bands, series: [{ pts: r.out.map(q => [q.t, q.s]), c: C.sub }, { pts: r.out.map(q => [q.t, q.x]), c: C.bio, w: 3.5 }], vl: [{ x: tt, c: '#1d2330' }], dots: [{ x: row.t, y: row.x, c: C.bio }, { x: row.t, y: row.s, c: C.sub }] });
+    $('#bsTank').innerHTML = tank(Math.round(4 + 130 * row.x / xm), Math.round(110 * row.s / p.SR), false);
+    const phase = tt < r.tA ? 'Lag' : tt < r.tDep ? 'Log' : tt < r.tDep + 3 ? 'Stationary' : 'Death';
+    $('#bsRo').innerHTML = [['Time', f(row.t, 1) + ' h'], ['Phase', phase], ['Biomass x', f(row.x) + ' g/L'], ['Substrate s', f(row.s) + ' g/L'], ['Substrate used', f(p.SR - row.s) + ' g/L'], ['μ now', f(row.mu) + ' h⁻¹']].map(q => `<div class="ro"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('');
+    $('#bsInfo').innerHTML = `<b class="t">${{ Lag: 'Lag: cells are adapting, so almost no growth yet.', Log: 'Log: substrate is plentiful, so cells grow at nearly μ<sub>max</sub>.', Stationary: 'Stationary: the substrate has run out, so growth has stopped.', Death: 'Death: energy reserves are exhausted and biomass falls.' }[phase]}</b>Maximum possible biomass = X<sub>0</sub> + Y × S<sub>R</sub> = ${p.X0} + ${p.Y} × ${p.SR} = <b>${f(xm)} g/L</b>. Every gram of cells costs 1/Y = ${f(1 / p.Y)} g of substrate.`;
+    $('#bsT').value = Math.round(tf * 1000);
+  }
+  function rerun() { Object.keys(ids).forEach(k => { p[k] = +$('#' + ids[k]).value; $('#' + ids[k] + 'v').textContent = p[k]; }); res = sim(); draw(); }
+  Object.values(ids).forEach(i => $('#' + i).oninput = rerun);
+  $('#bsT').oninput = () => { tf = $('#bsT').value / 1000; stop(); draw(); };
+  const stop = () => { playing = false; cancelAnimationFrame(raf); $('#bsPlay').textContent = '▶ Play'; };
+  $('#bsPlay').onclick = () => {
+    if (playing) return stop();
+    if (tf >= 1) tf = 0; playing = true; $('#bsPlay').textContent = '⏸ Pause';
+    let last = performance.now();
+    const step = now => { if (!playing) return; tf = Math.min(1, tf + (now - last) / 9000); last = now; draw(); if (tf >= 1) stop(); else raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  $('#bsReset').onclick = () => { stop(); tf = 0; draw(); };
+  rerun();
+})();
+
+/* ================= CH6 generation practice ================= */
+(function () {
+  let P = null;
+  const sci = v => { const e = Math.floor(Math.log10(v)), m = v / 10 ** e; return e <= 3 ? String(Math.round(v)) : `${+m.toFixed(2)} × 10<sup>${e}</sup>`; };
+  const gens = [
+    () => { const N0 = pick([50, 100, 200, 500, 1000]), n = 3 + Math.floor(Math.random() * 6), N = N0 * 2 ** n; return { q: `You start with <b>${N0}</b> cells. How many cells are there after <b>${n}</b> generations?`, a: N, u: 'cells', w: `N = N<sub>0</sub> × 2<sup>n</sup> = ${N0} × 2<sup>${n}</sup> = ${N0} × ${2 ** n} = <b>${N}</b> cells.` }; },
+    () => { const m = pick([1, 2, 3, 5]), e = pick([2, 3, 4]), N0 = m * 10 ** e, n = 6 + Math.floor(Math.random() * 10), Nraw = N0 * 2 ** n, Ns = +(Nraw / 10 ** Math.floor(Math.log10(Nraw))).toFixed(1) * 10 ** Math.floor(Math.log10(Nraw)), a = Math.log10(Ns / N0) / 0.301;
+      return { q: `A culture rises from <b>${sci(N0)}</b> to <b>${sci(Ns)}</b> cells/mL. How many generations (n)?`, a, u: 'generations', w: `N/N<sub>0</sub> = ${sci(Ns)} ÷ ${sci(N0)} = ${f(Ns / N0)}<br>log(N/N<sub>0</sub>) = ${f(Math.log10(Ns / N0), 3)}<br>n = ${f(Math.log10(Ns / N0), 3)} ÷ 0.301 = <b>${f(a)}</b> (≈ ${Math.round(a)}). Shortcut: 3.3 × ${f(Math.log10(Ns / N0), 3)} = ${f(3.3 * Math.log10(Ns / N0))}.` }; },
+    () => { const n = 4 + Math.floor(Math.random() * 12), g = pick([15, 20, 25, 30, 40, 45, 60]), t = n * g; return { q: `<b>${n}</b> generations take <b>${t}</b> minutes. What is the generation time g?`, a: g, u: 'min', w: `g = t / n = ${t} ÷ ${n} = <b>${g} min</b>.` }; },
+    () => { const g = pick([15, 20, 30, 40, 60, 90, 120]), a = 60 / g; return { q: `The generation time is <b>${g} min</b>. What is the growth rate constant k, in generations per hour?`, a, u: 'h⁻¹', w: `k = 1/g = 1/${g} min⁻¹ = ${f(1 / g, 4)} min⁻¹ × 60 = <b>${f(a)} h⁻¹</b>.` }; },
+    () => { const g = pick([20, 30, 40, 60, 90, 120]), a = 0.693 * 60 / g; return { q: `The generation time is <b>${g} min</b>. What is the specific growth rate μ in h⁻¹?`, a, u: 'h⁻¹', w: `g = ${g} min = ${f(g / 60)} h.<br>μ = 0.693 / g = 0.693 ÷ ${f(g / 60)} = <b>${f(a)} h⁻¹</b>.` }; },
+    () => { const mu = pick([0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.2]), a = 0.693 / mu; return { q: `A culture grows with μ = <b>${mu} h⁻¹</b>. What is its doubling time t<sub>d</sub>?`, a, u: 'h', w: `t<sub>d</sub> = 0.693 / μ = 0.693 ÷ ${mu} = <b>${f(a)} h</b>.` }; }
+  ];
+  function nw() { P = pick(gens)(); $('#gpQ').innerHTML = P.q; $('#gpU').textContent = P.u; $('#gpA').value = ''; $('#gpFb').innerHTML = ''; }
+  $('#gpC').onclick = () => { const v = parseFloat($('#gpA').value); if (!isFinite(v)) { $('#gpFb').innerHTML = '<div class="fb neutral">Type a number first.</div>'; return; } const ok = close2(v, P.a) || (P.u === 'generations' && Math.abs(v - P.a) <= 0.35); $('#gpFb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct.' : '✗ Not quite.'}</b> ${ok ? '' : 'Try again, or press Show working.'}</div>`; };
+  $('#gpW').onclick = () => { $('#gpFb').innerHTML = `<div class="work">${P.w}</div>`; };
+  $('#gpN').onclick = nw; nw();
+})();
+
+/* ================= CH7 Monod + products ================= */
+(function () {
+  const mumax = 0.5;
+  function mo() {
+    const s = +$('#moS').value, K = +$('#moK').value; $('#moSv').textContent = s.toFixed(2); $('#moKv').textContent = K.toFixed(1);
+    const mu = mumax * s / (K + s), pts = []; for (let i = 0; i <= 200; i++) { const v = i * 0.025; pts.push([v, mumax * v / (K + v)]); }
+    $('#moSvg').innerHTML = chart({ id: 'mo', W: 560, H: 280, x0: 0, x1: 5, y0: 0, y1: 0.6, xl: 'Substrate s (g/L)', yl: 'μ (h⁻¹)', series: [{ pts, c: C.bio, w: 3.5 }], hl: [{ v: mumax, c: '#1d2330', t: 'μmax' }, { v: mumax / 2, c: C.sub, t: '½ μmax' }], vl: [{ x: K, c: C.sub, t: 'Ks', dash: 1, dy: 30 }], dots: [{ x: s, y: mu, c: C.acc }] });
+    $('#moRo').innerHTML = [['μ', f(mu) + ' h⁻¹'], ['μ / μmax', Math.round(100 * mu / mumax) + '%'], ['s / Ks', f(s / K)]].map(q => `<div class="ro"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('');
+    $('#moInfo').innerHTML = s === 0 ? '<b class="t">No substrate, no growth.</b>' : s / K >= 3 ? '<b class="t">s is much larger than K<sub>s</sub>.</b>μ is close to μ<sub>max</sub> and hardly changes with s: zero order.' : s / K <= 0.5 ? '<b class="t">s is below K<sub>s</sub>.</b>μ falls steeply as s falls: first order, very sensitive to s.' : '<b class="t">s is close to K<sub>s</sub>.</b>μ depends on s. At s = K<sub>s</sub> exactly, μ = ½ μ<sub>max</sub>.';
+  }
+  $('#moS').oninput = mo; $('#moK').oninput = mo; mo();
+  function pk(gl) {
+    $('#pkG').className = 'btn small' + (gl ? '' : ' ghost'); $('#pkN').className = 'btn small' + (gl ? ' ghost' : '');
+    const out = []; let x = 0.1, s = 20, P = 0; for (let t = 0; t <= 30; t += 0.01) { const mu = 0.5 * s / (0.2 + s); if (Math.round(t * 100) % 10 === 0) out.push([t, x, s, P]); const c = Math.min(s, mu * x / 0.4 * 0.01); x += c * 0.4; s -= c; P += gl ? 0.5 * c * 0.4 : 0.03 * x * 0.01 * (s < 0.5 ? 1 : 0.15); }
+    const pm = Math.max(...out.map(q => q[3]));
+    $('#pkSvg').innerHTML = chart({ id: 'pk', W: 480, H: 260, x0: 0, x1: 30, y0: 0, y1: 1.1, xl: 'Time (h)', yl: 'relative amount', series: [{ pts: out.map(q => [q[0], q[1] / 8.1]), c: C.bio, w: 2.5, dash: '6 4' }, { pts: out.map(q => [q[0], q[3] / pm]), c: C.pro, w: 3.5 }] });
+    $('#pkInfo').innerHTML = gl ? '<b class="t">Growth-linked (primary metabolites)</b><span style="color:' + C.pro + '">Product (solid)</span> rises in step with <span style="color:' + C.bio + '">biomass (dashed)</span> and stops when growth stops. q<sub>p</sub> rises with μ, so productivity is greatest at μ<sub>max</sub>.' : '<b class="t">Non-growth-linked (secondary metabolites)</b><span style="color:' + C.pro + '">Product (solid)</span> is made mostly after <span style="color:' + C.bio + '">biomass (dashed)</span> stops growing, and keeps rising while cells stay in the right physiological state. Output depends on biomass, not on μ.';
+  }
+  $('#pkG').onclick = () => pk(true); $('#pkN').onclick = () => pk(false); pk(true);
+})();
+
+/* ================= problem builder (batch + chemostat) ================= */
+function problem(box, title, intro, G, L, partsFn, rnd, defaults) {
+  function render() {
+    const parts = partsFn(G);
+    box.innerHTML = `<div class="prob"><b>${title}</b><p style="margin:6px 0">${intro(G)}</p><div class="given">${Object.keys(L).map(k => `<span class="chip">${L[k]} = <b>${G[k]}</b></span>`).join('')}</div>
+      <div class="row"><button class="btn small ghost" data-new>New numbers</button><button class="btn small ghost" data-def>Lecture values</button></div>
+      ${parts.map((q, i) => `<div class="part"><div class="pq">${q.q}</div><div class="row">${q.a.map((a, j) => `${a.l ? `<label for="${box.id}${i}_${j}" style="font-size:14px">${a.l}</label>` : ''}<input type="number" step="any" id="${box.id}${i}_${j}" style="width:120px" placeholder="answer"><span style="font-size:14px;color:var(--muted)">${a.u}</span>`).join('')}${q.a.length ? `<button class="btn small" data-c="${i}">Check</button>` : ''}<button class="btn small ghost" data-w="${i}">${q.a.length ? 'Show working' : 'Show answer'}</button></div><div id="${box.id}f${i}"></div><div class="work" id="${box.id}w${i}" hidden>${q.w}</div></div>`).join('')}</div>`;
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-new')) { Object.assign(G, rnd()); render(); return; }
+    if (b.hasAttribute('data-def')) { Object.assign(G, defaults); render(); return; }
+    const parts = partsFn(G);
+    if (b.dataset.c != null) { const i = +b.dataset.c; const ok = parts[i].a.every((a, j) => close2(parseFloat($('#' + box.id + i + '_' + j).value), a.v)); $('#' + box.id + 'f' + i).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct.' : '✗ Not yet.'}</b> ${ok ? '' : 'Check the formula, units and rounding.'}</div>`; }
+    if (b.dataset.w != null) { const w = $('#' + box.id + 'w' + b.dataset.w); w.hidden = !w.hidden; b.textContent = w.hidden ? (parts[+b.dataset.w].a.length ? 'Show working' : 'Show answer') : 'Hide'; }
+  });
+  render();
+}
+(function () {
+  const D0 = { X0: 0.1, SR: 20, mu: 0.5, Ks: 0.5, Y: 0.4, s: 1 };
+  problem($('#bpBox'), 'A batch fermenter', g => `A batch fermenter is inoculated with biomass X<sub>0</sub> and substrate S<sub>R</sub>. During exponential phase the substrate is measured at s. Find:`, Object.assign({}, D0),
+    { X0: 'X₀ (g/L)', SR: 'S<sub>R</sub> (g/L)', mu: 'μmax (h⁻¹)', Ks: 'K<sub>s</sub> (g/L)', Y: 'Y (g/g)', s: 's (g/L)' },
+    g => { const mu = g.mu * g.s / (g.Ks + g.s), x = g.Y * (g.SR - g.s) + g.X0, dx = mu * x, ds = dx / g.Y, td = 0.693 / mu; return [
+      { q: '(a) The specific growth rate μ at this time', a: [{ v: mu, u: 'h⁻¹' }], w: `μ = μ<sub>max</sub> s/(K<sub>s</sub> + s) = ${g.mu} × ${g.s}/(${g.Ks} + ${g.s}) = <b>${f(mu)} h⁻¹</b>` },
+      { q: '(b) The biomass concentration x', a: [{ v: x, u: 'g/L' }], w: `x = Y(S<sub>R</sub> − s) + X<sub>0</sub> = ${g.Y} × (${g.SR} − ${g.s}) + ${g.X0} = <b>${f(x)} g/L</b>` },
+      { q: '(c) The instantaneous biomass growth rate dx/dt', a: [{ v: dx, u: 'g/L·h' }], w: `dx/dt = μx = ${f(mu)} × ${f(x)} = <b>${f(dx)} g/L·h</b>` },
+      { q: '(d) The substrate utilisation rate −ds/dt', a: [{ v: ds, u: 'g/L·h' }], w: `−ds/dt = (1/Y) dx/dt = ${f(dx)} / ${g.Y} = <b>${f(ds)} g/L·h</b>` },
+      { q: '(e) If μ stayed the same, how long would biomass take to double?', a: [{ v: td, u: 'h' }], w: `t<sub>d</sub> = 0.693/μ = 0.693 / ${f(mu)} = <b>${f(td)} h</b>` }]; },
+    () => ({ X0: pick([0.05, 0.1, 0.2, 0.5]), SR: pick([10, 15, 20, 25, 30]), mu: pick([0.3, 0.4, 0.5, 0.6, 0.8]), Ks: pick([0.1, 0.2, 0.5, 1]), Y: pick([0.3, 0.4, 0.5]), s: pick([0.5, 1, 2, 3]) }), D0);
+  const C0 = { V: 3, F: 1.2, SR: 10, mu: 0.7, Ks: 0.1, Y: 0.5 };
+  problem($('#cpBox'), 'A chemostat', g => `A chemostat of working volume V is fed sterile medium at flow rate F, containing substrate S<sub>R</sub>. Find:`, Object.assign({}, C0),
+    { V: 'V (L)', F: 'F (L/h)', SR: 'S<sub>R</sub> (g/L)', mu: 'μmax (h⁻¹)', Ks: 'K<sub>s</sub> (g/L)', Y: 'Y (g/g)' },
+    g => { const D = g.F / g.V, s = g.Ks * D / (g.mu - D), x = g.Y * (g.SR - s), Dc = g.mu * g.SR / (g.Ks + g.SR), pc = 100 * s / g.SR; return [
+      { q: '(a) The dilution rate D, which equals μ at steady state', a: [{ v: D, u: 'h⁻¹' }], w: `D = F/V = ${g.F} / ${g.V} = <b>${f(D)} h⁻¹</b>. At steady state μ = D.` },
+      { q: '(b) The steady-state substrate concentration s̄', a: [{ v: s, u: 'g/L' }], w: `s̄ = K<sub>s</sub>D/(μ<sub>max</sub> − D) = ${g.Ks} × ${f(D)}/(${g.mu} − ${f(D)}) = <b>${f(s)} g/L</b>` },
+      { q: '(c) The percentage of feed substrate left unused', a: [{ v: pc, u: '%' }], w: `s̄/S<sub>R</sub> × 100 = ${f(s)}/${g.SR} × 100 = <b>${f(pc)}%</b>. ${pc < 5 ? 'Very little is wasted, because D is well below μ<sub>max</sub>.' : 'A fair amount is wasted, because D is close to μ<sub>max</sub>.'}` },
+      { q: '(d) The steady-state biomass x̄', a: [{ v: x, u: 'g/L' }], w: `x̄ = Y(S<sub>R</sub> − s̄) = ${g.Y} × (${g.SR} − ${f(s)}) = <b>${f(x)} g/L</b>` },
+      { q: '(e) The critical dilution rate D<sub>crit</sub>', a: [{ v: Dc, u: 'h⁻¹' }], w: `D<sub>crit</sub> = μ<sub>max</sub>S<sub>R</sub>/(K<sub>s</sub> + S<sub>R</sub>) = ${g.mu} × ${g.SR}/(${g.Ks} + ${g.SR}) = <b>${f(Dc)} h⁻¹</b>. The chemostat runs at ${Math.round(100 * D / Dc)}% of D<sub>crit</sub>.` },
+      { q: '(f) If S<sub>R</sub> is doubled at the same flow, what happens to s̄ and x̄?', a: [], w: `s̄ stays at <b>${f(s)} g/L</b>, because S<sub>R</sub> does not appear in its equation. x̄ rises to Y(2S<sub>R</sub> − s̄) = ${g.Y} × (${2 * g.SR} − ${f(s)}) = <b>${f(g.Y * (2 * g.SR - s))} g/L</b>. D<sub>crit</sub> rises only slightly.` }]; },
+    () => { const V = pick([1, 2, 3, 4, 5]), mu = pick([0.5, 0.6, 0.7, 0.8, 1.0]), D = mu * pick([0.4, 0.5, 0.6, 0.7]); return { V, F: +(D * V).toFixed(2), SR: pick([5, 8, 10, 15, 20]), mu, Ks: pick([0.05, 0.1, 0.2, 0.3]), Y: pick([0.4, 0.5, 0.6]) }; }, C0);
+})();
+
+/* ================= CH8 chemostat simulator ================= */
+(function () {
+  const mumax = 0.7, Ks = 0.1, Y = 0.5;
+  const ss = (D, SR) => { const Dc = mumax * SR / (Ks + SR); if (D >= Dc) return { s: SR, x: 0, Dc }; const s = Ks * D / (mumax - D); return { s, x: Y * (SR - s), Dc }; };
+  function draw() {
+    const D = +$('#chD').value, SR = +$('#chSR').value; $('#chDv').textContent = D.toFixed(2); $('#chSRv').textContent = SR;
+    const r = ss(D, SR), wash = r.x === 0;
+    $('#chTank').innerHTML = tank(Math.round(140 * r.x / (Y * 40)) + (wash ? 0 : 3), Math.round(Math.min(110, 6 + 100 * r.s / 10)), true, true);
+    $('#chRo').innerHTML = [['μ = D', wash ? '—' : f(D) + ' h⁻¹'], ['s̄', f(r.s) + ' g/L'], ['x̄', f(r.x) + ' g/L'], ['D<sub>crit</sub>', f(r.Dc) + ' h⁻¹']].map(q => `<div class="ro"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('');
+    $('#chInfo').innerHTML = wash ? `<b class="t" style="color:${C.acc}">Washout!</b>D is at or above D<sub>crit</sub> (${f(r.Dc)} h⁻¹). Cells cannot grow faster than μ<sub>max</sub>, so they are washed out: x̄ = 0 and s̄ = S<sub>R</sub>.`
+      : D > 0.85 * r.Dc ? `<b class="t" style="color:${C.sub}">Steady state, close to washout.</b>The cells must grow at ${f(D)} h⁻¹, near their limit, so much substrate is left and biomass is low.`
+      : `<b class="t" style="color:${C.bio}">Stable steady state.</b>The cells grow at μ = D = ${f(D)} h⁻¹ and use almost all the substrate (${f(100 * r.s / SR, 1)}% left).`;
+    const px = [], ps = []; for (let i = 0; i <= 200; i++) { const d = 0.8 * i / 200, q = ss(d, SR); px.push([d, q.x]); ps.push([d, q.s]); }
+    $('#chSvg').innerHTML = chart({ id: 'ch', W: 600, H: 280, x0: 0, x1: 0.8, y0: 0, y1: Math.max(SR, Y * SR) * 1.08, xl: 'Dilution rate D (h⁻¹)', yl: 'g/L', series: [{ pts: ps, c: C.sub }, { pts: px, c: C.bio, w: 3.5 }], vl: [{ x: D, c: '#1d2330', t: 'your D' }, { x: r.Dc, c: C.acc, t: 'Dcrit', dash: 1, dy: 20 }], dots: [{ x: D, y: r.x, c: C.bio }, { x: D, y: r.s, c: C.sub }] });
+  }
+  $('#chD').oninput = draw; $('#chSR').oninput = draw; draw();
+})();
+
+
+/* ================= CH9 case studies ================= */
+(function () {
+  /* --- penicillin feeding simulator (simplified teaching model) --- */
+  let mode = 'fed', tf = 1, playing = false, raf = 0, res = null;
+  function sim(fr) {
+    const dt = 0.02, out = []; let x = 1, s = mode === 'batch' ? 90 : 8, P = 0, t = 0, i = 0;
+    while (t <= 168 + 1e-9) {
+      const mu = 0.1 * s / (0.5 + s) * Math.max(0, 1 - x / 45), R = 1 / (1 + s / 0.5), E = s / (0.005 + s);
+      if (i % 25 === 0) out.push({ t, x, s, P, rep: 1 - R });
+      const feed = mode === 'fed' ? fr : 0;
+      s = Math.max(0, s + (feed - (mu / 0.45 + 0.015) * x) * dt);
+      x += mu * x * dt; P += 0.006 * R * E * x * dt; t += dt; i++;
+    }
+    return out;
+  }
+  function draw() {
+    const fr = +$('#pnFr').value; $('#pnFrV').textContent = fr.toFixed(1);
+    const o = res, row = o[Math.min(o.length - 1, Math.round(tf * (o.length - 1)))], fin = o[o.length - 1];
+    const ymax = mode === 'batch' ? 95 : Math.max(50, ...o.map(q => q.s)) * 1.05;
+    $('#pnSvg').innerHTML = chart({ id: 'pn', x0: 0, x1: 7, y0: 0, y1: Math.min(ymax, 200), xl: 'Day', yl: 'g/L', series: [{ pts: o.map(q => [q.t / 24, q.s]), c: C.sub }, { pts: o.map(q => [q.t / 24, q.x]), c: C.bio, w: 3 }, { pts: o.map(q => [q.t / 24, q.P]), c: C.pro, w: 3.5 }], vl: [{ x: row.t / 24, c: '#1d2330' }] });
+    const rp = Math.round(100 * row.rep);
+    $('#pnRep').style.width = rp + '%'; $('#pnRep').style.background = rp > 60 ? C.acc : rp > 30 ? C.sub : C.bio;
+    $('#pnRo').innerHTML = [['Day', f(row.t / 24, 1)], ['Glucose left', f(row.s) + ' g/L'], ['Biomass', f(row.x) + ' g/L'], ['Penicillin now', f(row.P) + ' g/L'], ['Penicillin at day 7', f(fin.P) + ' g/L']].map(q => `<div class="ro"><span>${q[0]}</span><b>${q[1]}</b></div>`).join('');
+    let msg;
+    if (mode === 'batch') msg = '<b class="t">All glucose at the start: very little penicillin.</b>For the first two days glucose is high, so the penicillin enzymes are repressed while the fungus grows. When the glucose runs out there is no energy left to make penicillin, so production happens only in a short window as the sugar runs down.';
+    else if (fin.s > 2) msg = `<b class="t">Overfeeding (${fr.toFixed(1)} g/L·h).</b>The tank cannot support more mycelium, so unused glucose builds up and repression returns. Penicillin output falls. Try a lower feed rate.`;
+    else if (fr < 0.6) msg = `<b class="t">Underfeeding (${fr.toFixed(1)} g/L·h).</b>Glucose stays near zero, so there is no repression, but the fungus is short of food and little mycelium forms. Less mycelium means less penicillin. Try a higher feed rate.`;
+    else msg = `<b class="t">Close to the best feed rate (${fr.toFixed(1)} g/L·h).</b>Glucose stays very low, so there is no repression, yet the fungus gets enough to build mycelium and keep making penicillin all week.`;
+    $('#pnInfo').innerHTML = msg;
+    $('#pnT').value = Math.round(tf * 1000);
+  }
+  const stop = () => { playing = false; cancelAnimationFrame(raf); $('#pnPlay').textContent = '▶ Play'; };
+  const rerun = () => { res = sim(+$('#pnFr').value); draw(); };
+  const setMode = m => { mode = m; $('#pnB').className = 'btn small' + (m === 'batch' ? '' : ' ghost'); $('#pnF').className = 'btn small' + (m === 'fed' ? '' : ' ghost'); $('#pnFrBox').style.display = m === 'fed' ? '' : 'none'; stop(); tf = 1; rerun(); };
+  $('#pnB').onclick = () => setMode('batch'); $('#pnF').onclick = () => setMode('fed');
+  $('#pnFr').oninput = () => { stop(); tf = 1; rerun(); };
+  $('#pnT').oninput = () => { stop(); tf = $('#pnT').value / 1000; draw(); };
+  $('#pnReset').onclick = () => { stop(); tf = 0; draw(); };
+  $('#pnPlay').onclick = () => { if (playing) return stop(); if (tf >= 1) tf = 0; playing = true; $('#pnPlay').textContent = '⏸ Pause'; let last = performance.now(); const step = now => { if (!playing) return; tf = Math.min(1, tf + (now - last) / 30000); last = now; draw(); if (tf >= 1) stop(); else raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  setMode('fed');
+
+  /* --- guided calculations with fixed numbers --- */
+  function calc(box, parts) {
+    box.innerHTML = `<div class="prob">${parts.map((q, i) => `<div class="part"><div class="pq">${q.q}</div><div class="row">${q.a.map((a, j) => `${a.l ? `<label for="${box.id}${i}_${j}" style="font-size:14px">${a.l}</label>` : ''}<input type="number" step="any" id="${box.id}${i}_${j}" style="width:120px" placeholder="answer"><span style="font-size:14px;color:var(--muted)">${a.u}</span>`).join('')}${q.a.length ? `<button class="btn small" data-c="${i}">Check</button>` : ''}<button class="btn small ghost" data-w="${i}">${q.a.length ? 'Show working' : 'Show answer'}</button></div><div id="${box.id}f${i}"></div><div class="work" id="${box.id}w${i}" hidden>${q.w}</div></div>`).join('')}</div>`;
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.c != null) { const i = +b.dataset.c; const ok = parts[i].a.every((a, j) => close2(parseFloat($('#' + box.id + i + '_' + j).value), a.v)); $('#' + box.id + 'f' + i).innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct.' : '✗ Not yet.'}</b> ${ok ? '' : 'Check the formula, units and rounding.'}</div>`; }
+      if (b.dataset.w != null) { const w = $('#' + box.id + 'w' + b.dataset.w); w.hidden = !w.hidden; b.textContent = w.hidden ? (parts[+b.dataset.w].a.length ? 'Show working' : 'Show answer') : 'Hide'; }
+    });
+  }
+  calc($('#c1Box'), [
+    { q: '(a) The fungus must grow from 1 g/L to 40 g/L of mycelium. How much glucose does this need?', a: [{ v: 86.67, u: 'g/L' }], w: 'Glucose = biomass made ÷ Y = (40 − 1) ÷ 0.45 = <b>86.7 g/L</b>.<br>Adding all of this at the start would keep glucose high enough to repress penicillin synthesis for days, which is why it is fed gradually.' },
+    { q: '(b) In the production phase the fungus should grow slowly, at μ = 0.02 h⁻¹. What residual glucose concentration gives this?', a: [{ v: 0.0015, u: 'g/L' }], w: 'Rearrange Monod: s = K<sub>s</sub>·μ / (μ<sub>max</sub> − μ) = 0.006 × 0.02 / (0.1 − 0.02) = <b>0.0015 g/L</b> (1.5 mg/L).<br>Glucose must be held almost at zero, which only a controlled feed can do.' },
+    { q: '(c) A 100 m³ fermenter holds 40 g/L of mycelium growing at μ = 0.02 h⁻¹. How much glucose must be fed per hour for this growth? (Ignore maintenance.)', a: [{ v: 177.8, u: 'kg/h' }], w: 'Growth rate = μx = 0.02 × 40 = 0.8 g/L·h.<br>Glucose needed = μx / Y = 0.8 ÷ 0.45 = 1.78 g/L·h.<br>For 100 m³ = 100,000 L: 1.78 × 100,000 = 177,800 g/h, <b>about 178 kg/h</b>.<br>Real feeds are higher, because cells also use glucose for maintenance.' },
+    { q: '(d) What is the doubling time at μ = 0.02 h⁻¹, and at μ<sub>max</sub> = 0.1 h⁻¹?', a: [{ l: 'at 0.02 h⁻¹', v: 34.65, u: 'h' }, { l: 'at 0.1 h⁻¹', v: 6.93, u: 'h' }], w: 't<sub>d</sub> = 0.693 / μ.<br>At 0.02 h⁻¹: 0.693 ÷ 0.02 = <b>34.7 h</b>. At 0.1 h⁻¹: 0.693 ÷ 0.1 = <b>6.9 h</b>.<br>In the production phase the fungus barely grows, which suits a non-growth-linked product.' }
+  ]);
+  calc($('#c2Box'), [
+    { q: '(a) The plant used 2 kg of methanol per kg of dry cells. What is the yield factor Y?', a: [{ v: 0.5, u: 'g/g' }], w: 'Y = biomass made ÷ substrate used = 1 kg ÷ 2 kg = <b>0.5 g/g</b> (the same ratio in any mass unit).' },
+    { q: '(b) Productivity was 7 kg/m³·h. If the fermenter ran at D = 0.2 h⁻¹, what steady-state biomass x̄ did it hold?', a: [{ v: 35, u: 'g/L' }], w: 'In a chemostat, productivity = D × x̄. 7 kg/m³·h = 7 g/L·h.<br>x̄ = 7 ÷ 0.2 = <b>35 g/L</b>.' },
+    { q: '(c) What methanol concentration S<sub>R</sub> must the feed supply to give that x̄? (Assume s̄ is negligible.)', a: [{ v: 70, u: 'g/L' }], w: 'x̄ = Y(S<sub>R</sub> − s̄), so S<sub>R</sub> ≈ x̄ / Y = 35 ÷ 0.5 = <b>70 g/L</b>.' },
+    { q: '(d) Find the steady-state methanol s̄ and the critical dilution rate D<sub>crit</sub>.', a: [{ l: 's̄', v: 0.00667, u: 'g/L' }, { l: 'D<sub>crit</sub>', v: 0.4999, u: 'h⁻¹' }], w: 's̄ = K<sub>s</sub>D / (μ<sub>max</sub> − D) = 0.01 × 0.2 / (0.5 − 0.2) = <b>0.0067 g/L</b>: almost no methanol leaves unused.<br>D<sub>crit</sub> = μ<sub>max</sub>S<sub>R</sub> / (K<sub>s</sub> + S<sub>R</sub>) = 0.5 × 70 / (0.01 + 70) = <b>0.4999 h⁻¹</b>, essentially μ<sub>max</sub>.' },
+    { q: '(e) To make more protein, an operator raises D from 0.2 to 0.55 h⁻¹. What happens?', a: [], w: 'D = 0.55 h⁻¹ is above D<sub>crit</sub> (about 0.5 h⁻¹). The bacteria cannot grow faster than μ<sub>max</sub>, so they are washed out faster than they divide: x̄ falls towards 0, methanol rises towards S<sub>R</sub>, and output collapses. Plants run below D<sub>crit</sub> for a safety margin.' },
+    { q: '(f) At 7 kg/m³·h, how many cubic metres of broth are needed to make 5 × 10<sup>7</sup> kg (50,000 × 10<sup>3</sup> kg) a year, running 8,000 hours a year?', a: [{ v: 893, u: 'm³' }], w: 'Per hour: 5 × 10<sup>7</sup> kg ÷ 8,000 h = 6,250 kg/h.<br>Volume = 6,250 ÷ 7 = <b>about 890 m³</b> of broth, which is why the fermenter had to be so large. For comparison, the real fermenter had a working volume of about 1,500 m³.' }
+  ]);
+})();
+
+
+/* redraw every chart when the screen width crosses the phone breakpoint */
+(function () { let wasSmall = window.innerWidth < 600; window.addEventListener('resize', () => { const s = window.innerWidth < 600; if (s !== wasSmall) { wasSmall = s; $$('input[type=range]').forEach(r => r.dispatchEvent(new Event('input'))); } }); })();
+
+/* ================= boot ================= */
+show(location.hash.slice(1) || 'process');
+window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 50));
+</script>
+</body>
+</html>
